@@ -66,6 +66,6 @@ The absolute scale is known to ±0.15%, because it comes from the size of the fr
 
 ## Credits
 
-The original drawing is a sheet of the degree thesis of L. Barbin and V. Salerno, Politecnico di Torino, Faculty of Architecture, academic year 1989-90. It belongs to its authors.
+The original drawing is a sheet of the degree thesis of Laura Barbin and Vincenzo Salerno, Politecnico di Torino, Faculty of Architecture, academic year 1989-90. It belongs to its authors.
 
 © 2026 Federico Salerno. All rights reserved. See `LICENSE`.
