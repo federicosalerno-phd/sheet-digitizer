@@ -10,9 +10,21 @@ The animation, the figures and the numbers below are those of this sheet.
 
 ## Method
 
+The photographs are merged into one measured image of the sheet.
+
+On that image the drawing is made again, element by element.
+
+### Pipeline
+
+Four products, with the three phases between them and their scripts.
+
 ![The pipeline: four products, three phases and their scripts](docs/pipeline.png)
 
 The three crops show the same 110 mm square of the sheet.
+
+### Steps
+
+The six steps, with the data of the example sheet.
 
 ![The six steps on the example sheet, panels a to f](docs/steps.png)
 
@@ -24,6 +36,10 @@ The three crops show the same 110 mm square of the sheet.
 | d | Construction lines | Measures straight lines, arcs and regular series on the mosaic | 3686 lines and arcs |
 | e | Elements | Draws every part as a closed shape, a repeated ornament once | 1290 shapes, 137 prototypes placed 1123 times |
 | f | Union and export | Joins the zones and writes the files at true size | 16 zones, 1100 × 938 mm |
+
+### Result
+
+The vector sheet at true size, 1100 × 938 mm, 1290 shapes.
 
 ![The finished example sheet, without the line of text below its border](docs/result.jpg)
 
