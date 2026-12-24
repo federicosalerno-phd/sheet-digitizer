@@ -1,0 +1,7 @@
+numpy==1.26.4
+scipy==1.13.1
+opencv-python==4.11.0.86
+shapely==2.2.0
+Pillow==12.2.0
+fonttools==4.63.0
+PyMuPDF==1.28.2

@@ -1,0 +1,23 @@
+# source photographs and intermediate results
+data/
+work/
+checks/
+
+# the complete drawing: vector files, merged mosaic, model
+out/*
+!out/zone/
+out/zone/*
+!out/zone/pilota_b.svg
+vector/assi.json
+vector/model/
+vector/zones/*
+!vector/zones/pilota_b.py
+
+# fonts
+*.ttf
+*.otf
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
