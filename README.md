@@ -10,7 +10,7 @@ The animation, the figures and the numbers below are those of this sheet.
 
 ## Method
 
-![The pipeline: four products, three phases and their scripts](docs/pipeline.png)
+![The pipeline: four products and the phases between them, with their scripts](docs/pipeline.png)
 
 The three crops show the same 110 mm square of the sheet.
 
