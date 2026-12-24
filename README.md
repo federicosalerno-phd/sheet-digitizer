@@ -2,7 +2,7 @@
 
 A longitudinal section of the Teatro Sociale in Valenza, drawn and coloured by hand at 1:50 in 1989-90, is kept in a frame behind glass. This repository describes how it was digitized as a vector drawing from 50 phone photographs taken through the glass. The photographs give one measured image of the sheet, and on that image the drawing is made again, element by element.
 
-![The method, from the photographs to the vector sheet](docs/method.webp)
+![The method, from the photographs to the vector sheet](docs/method.avif)
 
 ![The finished sheet, without the line of text below its border](docs/result.jpg)
 
@@ -66,6 +66,6 @@ The absolute scale is known to ±0.15%, because it comes from the size of the fr
 
 ## Credits
 
-The original drawing is a thesis sheet of the Politecnico di Torino, Faculty of Architecture, academic year 1989-90. It belongs to its authors.
+The original drawing is a sheet of the degree thesis of L. Barbin and V. Salerno, Politecnico di Torino, Faculty of Architecture, academic year 1989-90. It belongs to its authors.
 
 © 2026 Federico Salerno. All rights reserved. See `LICENSE`.
