@@ -39,9 +39,15 @@ The six steps, with the data of the example sheet.
 
 ### Result
 
-The vector sheet at true size, 1100 × 938 mm, 1290 shapes.
+The original sheet, merged from the 50 photographs.
+
+![The original sheet as merged from the photographs, without the line of text below its border](docs/original.jpg)
+
+The same sheet redrawn as vectors, 1100 × 938 mm at true size, 1290 shapes.
 
 ![The finished example sheet, without the line of text below its border](docs/result.jpg)
+
+The two images have the same crop and the same size.
 
 The preview shows the colours slightly more saturated than the faded original.
 
@@ -83,7 +89,7 @@ Every command runs from the project root.
 
 ## What is not included
 
-- The photographs, the mosaic and the complete vector files are private, so the scripts cannot run from this repository alone.
+- The photographs, the full-size mosaic and the complete vector files are private, so the scripts cannot run from this repository alone.
 - The fonts of the lettering come with Windows and Office and cannot be redistributed. In the vector files the text is stored as outlines.
 
 ## Limits
