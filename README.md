@@ -49,6 +49,10 @@ The same sheet redrawn as vectors, 1100 × 938 mm at true size, 1290 shapes.
 
 The two images have the same crop and the same size.
 
+Overlay of the two images: the moving edge uncovers the original.
+
+![The redrawn sheet laid over the original, with a moving edge that uncovers the original](docs/compare.avif)
+
 The preview shows the colours slightly more saturated than the faded original.
 
 ## Using it on another drawing
