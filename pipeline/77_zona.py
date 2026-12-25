@@ -146,6 +146,14 @@ def colori():
 
 
 nuove = colori()
+# classes that the zone adds to the palette it reads: they are written to its JSON, otherwise the union does
+# not know them
+IN_FILE = json.load(open(R + "/vector/model/tavolozza.json", encoding="utf8"))["versioni"]["foglio"]["classi"]
+LOC = {
+    c: h
+    for c, h in TV["versioni"]["foglio"]["classi"].items()
+    if c not in IN_FILE and any(q["classe"] == c for q in F)
+}
 for k, v in nuove.items():
     AVV.append("classe nuova %s: %s letta sul foglio, proposta nel JSON della zona" % (k, E.esa(v)))
 
@@ -510,7 +518,7 @@ scrivi(
         forme=forme,
         istanze=ist(z.ist),
         istanze_fuse=ist(z.ist_fuse),
-        classi_nuove={k: E.esa(v) for k, v in nuove.items()},
+        classi_nuove={**{k: E.esa(v) for k, v in nuove.items()}, **LOC},
         scheletro_usato=[q["id"] for q in z.sche],
         binari=z.binari,
         misure=mis,
