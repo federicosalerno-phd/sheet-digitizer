@@ -11,15 +11,17 @@ for v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS"):
     os.environ.setdefault(v, "4")
 import numpy as np, cv2
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
+
 # comune changes the number of threads: here the importer's number is kept
-sys.path.append(R + "/pipeline")
+sys.path.append(METODO)
 _n = cv2.getNumThreads()
 from comune import progetto
 
 cv2.setNumThreads(_n)
 
-_s = importlib.util.spec_from_file_location("fusione_forme", R + "/pipeline/70b_fusione.py")
+_s = importlib.util.spec_from_file_location("fusione_forme", METODO + "/70b_fusione.py")
 FU = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(FU)
 
@@ -46,6 +48,11 @@ CLASSI = (
     "legno_sezionato",
     "terreno",
 )
+# classes of this sheet and unified colours of the twin sheet: already in the palette (78), used without
+# declaring them
+for _f, _k in ((progetto("classes.new_file"), "classi"), (progetto("classes.twin_file"), "unificate")):
+    if _f:
+        CLASSI += tuple(k for k in json.load(open(R + "/" + _f, encoding="utf8"))[_k] if k not in CLASSI)
 # the only types that may stay open (Gruppo.aperta)
 APERTI = ("linea di terra", "tratteggio dei vetri", "quota")
 # pens: widths MEASURED on the sheet after removing the blur (85_penne.py); colours read at the centre of the

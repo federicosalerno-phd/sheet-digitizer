@@ -10,7 +10,9 @@ import sys, os, json
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
+
 W = R + "/work/pilota/"
 os.makedirs(W + "motivi", exist_ok=True)
 C = json.load(open(sys.argv[1], encoding="utf8"))

@@ -1,10 +1,8 @@
 """Guided matching on all overlapping pairs and global adjustment.
-Two solutions: 'pura' (one homography per photo, k = 0) and 'lente' (plus a k1 shared by all the
-photos, set by the straight lines).
 
-Usage: 05_globale.py PHOTOS WORK K1            first pass
-       05_globale.py PHOTOS WORK K1 ripassa    matches repeated with the lens of 05e
-Writes: WORK/globale.json, WORK/inlier.npz
+Usage: 05_globale.py PHOTOS WORK K1 | 05_globale.py PHOTOS WORK ripassa [RADIUS_mm THRESHOLD_mm]     (defaults 2.5 and .9)
+Two solutions: 'pura' (one homography per photo, k = 0) and 'lente' (plus k1 shared by all photos, fixed by the straight lines).
+Writes: work/globale.json and work/inlier.npz
 """
 
 import sys, os
@@ -54,7 +52,7 @@ def guidati(Hs, k, raggio, thr):
             def verso(x, y):
                 q = np.flatnonzero((mm[x] >= lo).all(1) & (mm[x] <= hi).all(1))
                 K = 24
-                d, j = T[y].query(mm[x][q], k=K, distance_upper_bound=raggio, workers=4)
+                d, j = T[y].query(mm[x][q], k=K, distance_upper_bound=raggio, workers=3)
                 bad = j == len(mm[y])
                 jj = np.where(bad, 0, j)
                 s = np.empty(j.shape, np.float32)
@@ -90,10 +88,10 @@ def guidati(Hs, k, raggio, thr):
 
 
 def dirada(p, nmax=250):
-    """sparse subset: round-robin over cells of 1/8 of the photo"""
+    """Sparse subset: round robin over cells of CELLA px."""
     if len(p) <= nmax:
         return np.arange(len(p))
-    c = (p // 768).astype(int)
+    c = (p // CELLA).astype(int)
     c = c[:, 0] * 100 + c[:, 1]
     rng = np.random.default_rng(0)
     o = rng.permutation(len(p))
@@ -122,6 +120,20 @@ def aggiusta(coppie, Hs, k, con_k, giri=25, hub=0.6):
     k = np.array(k, float)
     lam = 1e-6
     prev = None
+    PF = progetto("global.shape_weight")
+
+    def forma(M, n):
+        """Deviation from square pixels and orthogonal plane, in mm at a quarter of the photo (as in 05e):
+        holds photos that hang on few points.
+        """
+        g = np.linalg.inv(M)
+        a, b = g[:, 0], g[:, 1]
+        m = np.linalg.norm(a)
+        a, b = a / m, b / m
+        c = a @ b
+        return np.array([np.sqrt(b @ b - c * c) - 1, c]) * W / 4 * SMM[n]
+
+    SMM = {n: 1 / float(scala_px_mm(Hs[n], C0)[0]) for n in ns}
 
     def valuta(A, k, jac):
         A = dict(A)
@@ -198,6 +210,20 @@ def aggiusta(coppie, Hs, k, con_k, giri=25, hub=0.6):
                 idx = np.array(idx)
                 JJ[np.ix_(idx, idx)] += Jt.T @ (Jt * ww[:, None])
                 g[idx] += Jt.T @ (ww * r.ravel())
+        if PF:
+            for n in lib:
+                r0 = forma(A[n], n)
+                cost += PF * r0 @ r0
+                if jac:
+                    J = np.zeros((2, 8))
+                    for j in range(8):
+                        v = A[n].ravel().copy()
+                        h = 1e-6 * max(1, abs(v[j]))
+                        v[j] += h
+                        J[:, j] = (forma(v.reshape(3, 3), n) - r0) / h
+                    i = col[n]
+                    JJ[i : i + 8, i : i + 8] += PF * J.T @ J
+                    g[i : i + 8] += PF * J.T @ r0
         return cost, JJ, g, np.concatenate(tot), A
 
     cost, JJ, g, e, _ = valuta(A, k, True)
@@ -235,7 +261,9 @@ t = time.time()
 if sys.argv[3] == "ripassa":
     # second pass: matches repeated with the lens of 05e (k per photo), tight radius; then 05e is run again
     G = json.load(open(os.path.join(wk, "globale.json")))
-    cp = guidati({n: np.array(v) for n, v in G["H"].items()}, G["k_foto"], 2.5, 0.9)
+    ns = [n for n in ns if n in G["H"]]
+    ra, th = map(float, sys.argv[4:6]) if len(sys.argv) > 5 else (2.5, 0.9)
+    cp = guidati({n: np.array(v) for n, v in G["H"].items()}, G["k_foto"], ra, th)
     print(
         "ripassa: %d coppie, %d inlier %.0fs"
         % (len(cp), sum(len(v[0]) for v in cp.values()), time.time() - t)

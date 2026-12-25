@@ -17,10 +17,11 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from html import escape
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-from comune import progetto
+from comune import progetto, ORIGINE
 
 cv2.setNumThreads(3)
-RAD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from tavola import R as RAD
+
 FONTI = "C:/Windows/Fonts/"
 A = np.array(json.load(open(os.path.join(RAD, "vector/assi.json")))["matrice_mosaico_mm_a_disegno_mm"])
 AI = np.linalg.inv(A)

@@ -38,7 +38,7 @@ if sys.argv[1] == "stima":
                 c0 = (s["p"] + s["q"]) / 2
                 if (
                     s["lung"] > (260 if v == "o" else 220)
-                    and abs(pe) < 0.0045
+                    and abs(pe) < progetto("axes.max_slope")
                     and s["A"] > 2.2
                     and s["usati"] > 0.8
                     and s["rms"] < 1.6
@@ -155,10 +155,11 @@ else:
         basso=("y", progetto("border.start_in_mosaic_mm.bottom"), -1),
     )
     for nome, (asse, c0, ver) in lati.items():
-        ff = (
-            np.arange(*progetto("border.span_in_mosaic_mm.vertical"), 4.0)
-            if asse == "x"
-            else np.arange(*progetto("border.span_in_mosaic_mm.horizontal"), 4.0)
+        ff = np.arange(
+            *progetto(
+                "border.span_in_mosaic_mm." + dict(sin="left", des="right", alto="top", basso="bottom")[nome]
+            ),
+            4.0,
         )
         o = np.arange(-6, 12, 0.05) * ver
         R = []
@@ -174,7 +175,7 @@ else:
                 ((Ym - O[1]) * 10 - 0.5).astype(np.float32),
                 cv2.INTER_LINEAR,
             ).mean(1)
-            k = np.where(p > 70)[0]  # thick line: first stroke wider than 1 mm
+            k = np.where(p > progetto("border.ink_threshold"))[0]  # thick line: first stroke wider than 1 mm
             d = np.split(k, np.where(np.diff(k) > 1)[0] + 1)
             d = [z for z in d if len(z) > 18]
             if not d:
@@ -214,11 +215,11 @@ else:
             scarto_max_dal_rettangolo=round(float(np.abs(R[m, 1] - R[m, 1].mean()).max()), 2),
         )
         print(nome, q[nome])
-    org = np.array([q["sin"]["esterno"], q["alto"]["esterno"]])
+    org = np.array([q["sin"]["esterno"], q["alto"]["esterno"]]) + progetto("axes.origin_shift_mm")
     M = np.array([[1, 0, -org[0]], [0, 1, -org[1]], [0, 0, 1.0]]) @ A
-    W, H = [round(b - a) for a, b in zip(O, progetto("sheet.mosaic_area_mm")[2:])]
-    mar = (float(np.floor(-org[0] + O[0] - 1)), float(np.floor(-org[1] + O[1] - 1)))
-    dim = (int((W + 3) * 10), int((H + 3) * 10))
+    # the raster has the size of the page
+    mar = tuple(float(v) for v in ORIGINE)
+    dim = tuple(int(v * 10) for v in progetto("drawing.size_mm"))
     info = dict(
         matrice_mosaico_mm_a_disegno_mm=M.tolist(),
         pendenza_orizzontali_gradi=[a * G, ea * G],

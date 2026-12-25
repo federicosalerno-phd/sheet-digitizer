@@ -2,9 +2,12 @@
 z.prendi(name) looks for them. Run it again after 77_zona.py pilota_a and pilota_b.
 """
 
-import json, os
+import sys, json, os
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
+from comune import progetto
+
 f = R + "/vector/model/prototipi.json"
 J = json.load(open(f, encoding="utf8"))
 J["prototipi"] = {}
@@ -13,7 +16,7 @@ J["nota"] = (
 )
 J.pop("tavolozza", None)
 J.pop("penne", None)
-for z in ("pilota_a", "pilota_b"):
+for z in progetto("zones.pilot"):
     J["prototipi"].update(
         {
             n: p

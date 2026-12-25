@@ -13,10 +13,18 @@ applied), so no edge remains. Along shared sides two neighbouring stretches give
 runs S further under the second, so that antialiasing leaves no thread of paper.
 """
 
-import json, os, numpy as np, cv2, importlib.util
+import sys, json, os, numpy as np, cv2, importlib.util
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-s = importlib.util.spec_from_file_location("elementi", R + "/pipeline/70_elementi.py")
+sys.path.insert(
+    0,
+    os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+        "pipeline",
+    ),
+)
+from tavola import R, METODO
+
+s = importlib.util.spec_from_file_location("elementi", METODO + "/70_elementi.py")
 E = importlib.util.module_from_spec(s)
 s.loader.exec_module(E)
 from comune import SCARTO

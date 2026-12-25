@@ -13,8 +13,10 @@ same name).
 
 import sys, os, json, math, glob, argparse, importlib.util, subprocess, tempfile, shutil, collections, time
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-s = importlib.util.spec_from_file_location("zp", R + "/pipeline/73_zona_pilota.py")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
+
+s = importlib.util.spec_from_file_location("zp", METODO + "/73_zona_pilota.py")
 Z = importlib.util.module_from_spec(s)
 s.loader.exec_module(Z)
 E, np, cv2 = Z.E, Z.np, Z.cv2
@@ -67,9 +69,10 @@ if not pil:
         or v["origine"][0] + v["dim"][0] / v["ppm"] < r[2] + mg
         or v["origine"][1] + v["dim"][1] / v["ppm"] < r[3] + mg
     ):
-        print("vista della zona a 16 px/mm...", flush=True)
+        PM = getattr(m, "PPMM", 16)
+        print("vista della zona a %g px/mm..." % PM, flush=True)
         subprocess.check_call(
-            [sys.executable, "-I", R + "/pipeline/71_vista.py", *map(str, c), "16", N, "work/zone/" + N]
+            [sys.executable, "-I", METODO + "/71_vista.py", *map(str, c), str(PM), N, "work/zone/" + N]
         )
 z = m.costruisci(E)
 F = z.tutte()

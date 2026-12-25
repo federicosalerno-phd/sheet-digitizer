@@ -9,10 +9,12 @@ read, both ends on a step; 3) a flat field becomes a gradient only if it is larg
 or up regularly by at least two steps; 4) fields too small to be read: the step of their class.
 """
 
-import json, os, collections, importlib.util, numpy as np
+import sys, json, os, collections, importlib.util, numpy as np
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-s = importlib.util.spec_from_file_location("unione", R + "/pipeline/82_unione.py")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
+
+s = importlib.util.spec_from_file_location("unione", METODO + "/82_unione.py")
 U = importlib.util.module_from_spec(s)
 s.loader.exec_module(U)
 E = U.E
@@ -26,11 +28,18 @@ flat = [r for r in LET if r["classe"].startswith("grafite")]
 W = np.array([r["mm2"] for r in flat])
 Lz = np.array([r["L"] for r in flat])
 C = np.array([rgb(r["mediana"]) for r in flat])
+# no graphite field, or only one (test of the chain): the scale stays the usual one, only the read tone is
+# missing
+if len({round(float(v)) for v in Lz}) < 2:
+    print("campi a grafite letti:", len(flat), "- resta la sola scala")
 # hue: line between the colours read (R-G and G-B as functions of brightness), weighted by area: all the steps
 # belong to the same pencil
+C = C.reshape(-1, 3)
 m = C.mean(1)
-p1 = np.polyfit(m, C[:, 0] - C[:, 1], 1, w=np.sqrt(W))
-p2 = np.polyfit(m, C[:, 1] - C[:, 2], 1, w=np.sqrt(W))
+p1, p2 = [
+    np.polyfit(m, v, 1, w=np.sqrt(W)) if len({round(float(t)) for t in Lz}) > 1 else np.zeros(2)
+    for v in (C[:, 0] - C[:, 1], C[:, 1] - C[:, 2])
+]
 
 
 def tinta(l):
@@ -124,6 +133,19 @@ for r in LET:
             )
         )
     fatti.add(k)
+# greys.glass_by_level: the glass has levels measured pane by pane (vector/model/vetri.json): a single tone
+# per level over all zones, always in order and never two levels on the same step
+VE = collections.defaultdict(list)
+for k in [k for k in gr if progetto("greys.glass_by_level") and k[1] == "grafite sul vetro"]:
+    VE[k[2]] += gr.pop(k)
+pv = {c: float(np.average([r["L"] for r in L], weights=[r["mm2"] for r in L])) for c, L in VE.items()}
+g0 = 9
+for c in sorted(pv, key=pv.get):
+    g0 = min(passo(pv[c]), g0 - 1)
+    print("vetri", c, "letto %.0f" % pv[c], rend(g0))
+    for r in VE[c]:
+        V.append(dict(**dove(r), prima=c, letto=r["L"], classe=rend(g0)))
+        fatti.add(tuple(r["chiave"]))
 for (z, t, c, p), L in gr.items():
     l = np.array([r["L"] for r in L])
     w = np.array([r["mm2"] for r in L])
@@ -166,5 +188,6 @@ d = [
     if v.get("classe", "").startswith("graf")
 ]
 print(
-    "scarto dal letto: mediana %.1f, oltre 10: %d" % (np.median([q[0] for q in d]), sum(q[0] > 10 for q in d))
+    "scarto dal letto: mediana %.1f, oltre 10: %d"
+    % (np.median([q[0] for q in d] or [0]), sum(q[0] > 10 for q in d))
 )

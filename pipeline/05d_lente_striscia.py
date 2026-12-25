@@ -1,7 +1,6 @@
-"""Lens of the close-ups: the bottom edge of the frame (straight) in the photos of the text line.
+"""Lens in the close-ups: the lower edge of the frame (straight) in the photos of the strip.
 
 Usage: 05d_lente_striscia.py PHOTOS WORK
-Writes: WORK/rette_striscia.json
 """
 
 import sys, os
@@ -13,6 +12,8 @@ from scipy.optimize import least_squares
 
 fl = foto(sys.argv[1])
 P = {}
+r4 = W / 2048
+W2 = W / 2
 for n in progetto("frame_edge.photos"):
     g = cv2.resize(cv2.imread(fl[n]), (2048, 1536), interpolation=cv2.INTER_AREA).astype(np.float32).mean(2)
     g = cv2.GaussianBlur(g, (0, 0), 8, sigmaY=2)
@@ -39,12 +40,12 @@ for n in progetto("frame_edge.photos"):
     y[-1] = c[:, -1].argmin()
     for j in range(len(xs) - 1, 0, -1):
         y[j - 1] = B[y[j], j]
-    p = np.c_[xs, y + float(progetto("frame_edge.rows_px")[0])] * 4 + 1.5
+    p = np.c_[xs, y + float(progetto("frame_edge.rows_px")[0])] * r4 + (r4 - 1) / 2
     u = np.polynomial.Polynomial.fit(p[:, 0], p[:, 1], 4)
     e = p[:, 1] - u(p[:, 0])
-    ok = np.abs(e) < 12
+    ok = np.abs(e) < 3 * r4
     P[n] = p[ok]
-    q = np.polyfit((p[ok, 0] - 4096) / 4096, p[ok, 1], 2)
+    q = np.polyfit((p[ok, 0] - W2) / W2, p[ok, 1], 2)
     print(n, "freccia %.0f px a y = %.0f, punti %d, rumore %.1f px" % (-q[0], q[2], ok.sum(), e[ok].std()))
 
 
@@ -58,13 +59,16 @@ def res(k, ns):
 
 
 for m in (1, 2):
-    r = least_squares(res, np.zeros(m), args=(list(P),), loss="soft_l1", f_scale=3, x_scale=0.01)
+    r = least_squares(res, np.zeros(m), args=(list(P),), loss="soft_l1", f_scale=0.75 * r4, x_scale=0.01)
     print("insieme: k", r.x.round(4), "rms %.1f px" % np.sqrt((res(r.x, list(P)) ** 2).mean()))
 print(
     "una per una (k1):",
     {
         n: round(
-            float(least_squares(res, [0.0], args=([n],), loss="soft_l1", f_scale=3, x_scale=0.01).x[0]), 4
+            float(
+                least_squares(res, [0.0], args=([n],), loss="soft_l1", f_scale=0.75 * r4, x_scale=0.01).x[0]
+            ),
+            4,
         )
         for n in P
     },

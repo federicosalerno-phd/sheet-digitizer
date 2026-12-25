@@ -39,7 +39,9 @@ def libera(u, r):
     sr = scala_px_mm(np.array(G["H"][r]), C0)[0]
     A = np.flatnonzero(a["i"] & (a["rk"] == 200))
     lo, hi = a["m"][a["i"]].min(0) - 15, a["m"][a["i"]].max(0) + 15
-    B = np.flatnonzero(b["i"] & ((b["rk"] == 200) | (sr < 30)) & (b["m"] > lo).all(1) & (b["m"] < hi).all(1))
+    B = np.flatnonzero(
+        b["i"] & ((b["rk"] == 200) | (sr * NORM < 30)) & (b["m"] > lo).all(1) & (b["m"] < hi).all(1)
+    )
     if len(B) < 50:
         return None
     D = a["d"][A] @ b["d"][B].T
@@ -66,7 +68,7 @@ def libera(u, r):
 
 if modo == "verifica":
     for u in ns:
-        if scala_px_mm(np.array(G["H"][u]), C0)[0] < 30:
+        if scala_px_mm(np.array(G["H"][u]), C0)[0] * NORM < 30:
             continue
         o = []
         for r in ns:
@@ -88,10 +90,17 @@ else:
     P, Q = libera(u, r)
     X, m = cv2.findHomography((P - C0) / F0, Q, cv2.USAC_MAGSAC, 1.0)
     X = X @ np.array([[1 / F0, 0, -C0[0] / F0], [0, 1 / F0, -C0[1] / F0], [0, 0, 1]])
+    if progetto("growth.rigid_pose"):
+        X = posa_rigida(P, Q)
+        i = np.linalg.norm(app(X, P) - Q, axis=1) < 1.5
+        X = posa_rigida(P[i], Q[i])
+        i = np.linalg.norm(app(X, P) - Q, axis=1) < 0.8
+        X = posa_rigida(P[i], Q[i])
+        print("posa rigida, inlier %d/%d" % (i.sum(), len(P)))
     G["H"][u] = (X / X[2, 2]).tolist()
-    _c.pop(u)
+    _c.pop(u, None)
     Z = dict(np.load(os.path.join(wk, "inlier.npz")))
-    Z = {q: v for q, v in Z.items() if u not in q}
+    Z = {q: v for q, v in Z.items() if u not in q.split("_")}
     a = F(u)
     n = 0
     for s in ns:  # guided matching repeated from the corrected pose, radius 2 mm
@@ -99,7 +108,7 @@ else:
             continue
         b = F(s)
         A, B = np.flatnonzero(a["i"]), np.flatnonzero(b["i"])
-        d, j = cKDTree(b["m"][B]).query(a["m"][A], k=16, distance_upper_bound=2.0, workers=4)
+        d, j = cKDTree(b["m"][B]).query(a["m"][A], k=16, distance_upper_bound=2.0, workers=3)
         bad = j == len(B)
         jj = np.where(bad, 0, j)
         w = 2 - 2 * np.einsum("nd,nkd->nk", a["d"][A], b["d"][B[jj]])
@@ -121,8 +130,8 @@ else:
         Z["_".join(k_)] = e if k_[0] == u else e[:, [2, 3, 0, 1]]
         n += 1
         print("  ", s, m.sum(), "/", len(ok))
-    G["coppie"] = {q: v for q, v in G["coppie"].items() if u not in q or q in Z}
-    [G["coppie"].__setitem__(q, [len(v), len(v)]) for q, v in Z.items() if u in q]
+    G["coppie"] = {q: v for q, v in G["coppie"].items() if u not in q.split("_") or q in Z}
+    [G["coppie"].__setitem__(q, [len(v), len(v)]) for q, v in Z.items() if u in q.split("_")]
     json.dump(G, open(fg, "w"))
     np.savez(os.path.join(wk, "inlier.npz"), **Z)
     print("riagganciata", u, "a", r, "con", n, "coppie")

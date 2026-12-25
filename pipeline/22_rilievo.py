@@ -1,13 +1,10 @@
-"""Relief h(x, y) of the sheet and corrected poses, by robust least squares.
+"""Relief h(x, y) of the sheet and corrected poses, robust least squares.
 
-Usage: 22_rilievo.py WORK DENSE.npz OUT_RELIEF.npz OUT_CAMERAS.json [passo=12] [lam=..] [pendenza=0|1]
-       [lente=0|1] [focale=0|1] [partenza=CAMERAS.json,RELIEF.npz]
-Unknowns: B-spline coefficients of h, pose (6) of 49 photos, shared law of the focal length
-f = f0 + f1 (px/mm)/58 and, optionally, the lens (a, b, c, d).
-Observation: the rays of two photos, cut at the height h of the point where they fall, must give the
-same (x, y). Weights: information of the window (dense matches), iterated Huber.
-Free scale and tilt: base photo fixed, h with zero mean and (pendenza=0) no mean slope over the sheet.
-Held out and never used: 10% of the points of all pairs and 10% of the whole pairs.
+Usage: 22_rilievo.py WORK DENSE.npz OUT_RELIEF.npz OUT_CAMERAS.json [passo=12] [lam=..] [pendenza=0|1] [lente=0|1] [focale=0|1] [partenza=CAMERAS.json,RELIEF.npz] [taglio=6,4,2.5,1.5: mm beyond which a point has zero weight, round by round; by default always 1.5] [rette=WEIGHT] [rette_foto=WORK/squadratura_foto.json]
+Unknowns: B-spline coefficients of h, pose (6) of every photo but the base, shared law of the focal length f = f0 + f1 (px/mm)/RIF, optionally the lens (a, b, c, d).
+Observation: the rays of the two photos, cut at height h of the point where they land, must give the same (x, y). Weights: information of the window (dense), Huber reapplied.
+Freedom of scale and tilt: base photo fixed, h with zero mean and (pendenza=0) without mean slope over the area of the sheet.
+Held out and never used: 10% of the points of all pairs and 10% of whole pairs.
 """
 
 import sys, os, time
@@ -16,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geometria import *
 import scipy.sparse as sp, scipy.linalg as sl
 
+NORM_ = NORM  # below, NORM becomes the normal of the straight lines
 # SH: weak membrane, ties the areas without drawing and keeps them from bulging
 wk, fden, oril, ocam = sys.argv[1:5]
 op = dict(a.split("=", 1) for a in sys.argv[5:])
@@ -28,12 +26,12 @@ FOC = op.get("focale", "1") == "1"
 HUB = 0.12
 T0 = time.time()
 reg = json.load(open(os.path.join(wk, "registration.json")))
-J = reg["foto"]
+J = registrate(reg["foto"])
 ns = list(J)
 A = reg["area_utile_mm"]
 rng = np.random.default_rng(7)
 P0 = json.load(open(os.path.join(wk, "cameras.json")))["foto"]
-sig = np.array([(1 / 1.0) * J[n]["px_mm"] / 58 for n in ns])
+sig = np.array([(1 / 1.0) * J[n]["px_mm"] / RIF for n in ns])
 ib0 = ns.index(BASE)
 ff_ = [fden] if os.path.exists(fden) else [fden.replace(".npz", "_%d.npz" % i) for i in (0, 1)]
 D = np.concatenate([np.load(f)["oss"] for f in ff_])
@@ -48,6 +46,8 @@ Q = np.load(os.path.join(wk, "inlier.npz"))
 s = []
 for q in Q.files:
     a, b = q.split("_")
+    if a not in ns or b not in ns:
+        continue
     m = Q[q]
     m = m[rng.permutation(len(m))[:150]]
     s.append(np.c_[np.full(len(m), ns.index(a)), np.full(len(m), ns.index(b)), m])
@@ -281,6 +281,17 @@ for l, n in enumerate(("alto", "basso", "sinistra", "destra")):
     LL.append(np.full(len(v), l))
 LP, LL = np.concatenate(LP), np.concatenate(LL)
 LI = np.full(len(LP), ib0)
+# axis of the thick line followed in every wide photo (07b): the same four straight lines for all, instead of
+# the outer edge in the base only
+if "rette_foto" in op:
+    LP, LL, LI = [], [], []
+    for l, n in enumerate(("top", "bottom", "left", "right")):
+        for f_, v in json.load(open(op["rette_foto"]))[n].items():
+            v = np.array(v)
+            LP.append(v[:, :2])
+            LL.append(np.full(len(v), l))
+            LI.append(np.full(len(v), ns.index(f_)))
+    LP, LL, LI = [np.concatenate(v) for v in (LP, LL, LI)]
 NORM = lambda a: np.array([[-np.sin(a), np.cos(a)], [np.cos(a), np.sin(a)]])[LL // 2]
 
 
@@ -306,10 +317,18 @@ def rette(st, der=False):
     Jg = np.zeros((len(X), NT))
     H_ = np.einsum("nj,njk->nk", n, o[2])
     np.put_along_axis(Jg, o[1], H_, 1)
-    Jg[:, NG:] = np.einsum("nj,njk->nk", n, o[3][:, :, 6:])
+    Jt = np.einsum("nj,njk->nk", n, o[3])
+    Jg[:, NG:] = Jt[:, 6:]
+    m_ = pcol[LI] >= 0
+    if m_.any():
+        Jg[np.flatnonzero(m_)[:, None], pcol[LI[m_]][:, None] + np.arange(6)] = Jt[m_, :6]
     Jg *= w[:, None]
     r = r * w
     return r - Q_ @ (Q_.T @ r), Jg - Q_ @ (Q_.T @ Jg)
+
+
+TAGLI = [float(v) for v in op.get("taglio", "1.5").split(",")]
+TG = [TAGLI[0]]
 
 
 def residui(st, u):
@@ -318,7 +337,7 @@ def residui(st, u):
 
 def pesi(r):
     e = np.linalg.norm(r, axis=1)
-    return np.minimum(1, HUB / np.maximum(e, 1e-9)) * (e < 1.5), np.where(
+    return np.minimum(1, HUB / np.maximum(e, 1e-9)) * (e < TG[0]), np.where(
         e < HUB, e * e, 2 * HUB * e - HUB**2
     )
 
@@ -328,8 +347,8 @@ st = con_base((ril, R, C, f0, f1, abcd))
 PR = (
     np.r_[
         np.tile(np.r_[np.full(3, 1 / 0.03), np.full(3, 1 / 15.0)], len(lib)),
-        1 / 300.0,
-        1 / 600.0,
+        NORM_ / 300.0,
+        NORM_ / 600.0,
         np.array([1 / 0.02, 1 / 0.02, 1 / 0.1, 1 / 0.1]),
     ]
     * 0.5
@@ -362,6 +381,7 @@ r = residui(st, u)
 c0 = costo(st, r)
 mu = 1e-6
 for it in range(int(op.get("giri", 9))):
+    TG[0] = TAGLI[min(it, len(TAGLI) - 1)]
     Xa, Ia, Ha, Ga = lato(IA[u], PA[u], st, True)
     Xb, Ib, Hb, Gb = lato(IB[u], PB[u], st, True)
     w = np.sqrt(pesi(r)[0])
@@ -424,16 +444,26 @@ for it in range(int(op.get("giri", 9))):
         c2 = costo(s2, r2)
         if c2 < c0:
             break
-    fine = c0 - c2 < 3e-4 * c0
+    fine = c0 - c2 < 3e-4 * c0 and it >= len(TAGLI) - 1
     st, r, c0 = (s2, r2, c2) if c2 < c0 else (st, r, c0)
     print(
-        "giro %d passo %.2f costo %.1f  f = %.0f %+.0f px/mm/58  lente %s  max|dh| %.3f  %.0f s"
+        "giro %d passo %.2f costo %.1f  f = %.0f %+.0f px/mm/rif  lente %s  max|dh| %.3f  %.0f s"
         % (it, passo, c0, st[3], st[4], np.round(st[5], 4), np.abs(d[:NH]).max(), time.time() - T0),
         flush=True,
     )
     if fine:
         break
 dopo = stampa("dopo", st)
+if WR:
+    e_ = rette(st)
+    print(
+        "squadratura, scarto dalle quattro rette di un solo rettangolo: "
+        + "; ".join(
+            "%s rms %.2f p95 %.2f (%d punti)"
+            % (n, e_[LL == l].std(), np.percentile(np.abs(e_[LL == l]), 95), (LL == l).sum())
+            for l, n in enumerate(("alto", "basso", "sinistra", "destra"))
+        )
+    )
 ril, R, C, f0, f1, abcd = st
 h = ril(GX, GY)
 s0 = np.sqrt((r[TIPO[u] == 0] ** 2 * pesi(r)[0][TIPO[u] == 0][:, None]).sum() / (TIPO[u] == 0).sum() / 2)

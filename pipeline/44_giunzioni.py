@@ -92,7 +92,9 @@ def carica(prova):
             continue
         if s.get("zona") == "edificio" and zona_di(*c) == "chiave" or z is None:
             continue
-        if s.get("zona") == "edificio" and c[0] > 900 and c[1] > 655:
+        if s.get("zona") == "edificio" and any(
+            a <= c[0] <= g and b <= c[1] <= h for a, b, g, h in progetto("drawing.skip_lines_mm")
+        ):
             continue
         d = abs((q - p)[1 if v == "o" else 0])
         # inclination not credible either as straight or as oblique

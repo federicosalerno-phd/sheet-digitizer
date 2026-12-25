@@ -412,13 +412,12 @@ def affina(Ms, p, q, estendi=40, minimo=10, semi=14, larga=3.0):
     return out
 
 
-# mm of the drawing
-ZONE = dict(
-    edificio=progetto("drawing.line_areas_mm.building"),
-    chiave=progetto("drawing.line_areas_mm.key"),
-    tabella=progetto("drawing.line_areas_mm.table"),
-    scala=progetto("drawing.line_areas_mm.scale_bar"),
-)
+# only the ones the sheet has   # mm of the drawing
+ZONE = {
+    n: progetto("drawing.line_areas_mm")[k]
+    for n, k in (("edificio", "building"), ("chiave", "key"), ("tabella", "table"), ("scala", "scale_bar"))
+    if k in progetto("drawing.line_areas_mm")
+}
 
 
 def zona_di(x, y):

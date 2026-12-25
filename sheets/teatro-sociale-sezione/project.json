@@ -12,7 +12,9 @@
     "focal_px": 6153.0,
     "other_focal_px": 6416.0,
     "focal_start_kpx": 6.2,
-    "focal_range_kpx": [4.5, 9]
+    "focal_range_kpx": [4.5, 9],
+    "reference_px_per_mm": 58,
+    "lens_start": [-0.1233, 0.3876, -0.3591]
   },
   "frame": {
     "size_mm": [1194.0, 1033.0],
@@ -36,7 +38,9 @@
       }
     },
     "dark_side": "bottom",
-    "warped_side": "top"
+    "warped_side": "top",
+    "virtual_side": null,
+    "search_px": 14
   },
   "frame_edge": {
     "photos": ["213546", "213548", "213552", "213555", "213558", "213601", "213604", "213607", "213610", "213615"],
@@ -61,11 +65,13 @@
       [112, 700], [225, 700], [225, 408], [345, 408], [462, 345], [960, 345], [960, 675], [1035, 695], [1035, 745],
       [960, 790], [112, 790]
     ],
-    "building_mm": [
-      [205, 408], [345, 408], [462, 345], [962, 345], [962, 690], [938, 690], [938, 752], [752, 752], [752, 724],
-      [600, 722], [480, 712], [205, 712]
-    ],
-    "paper_bgr": [185.32, 204.9, 217.87]
+    "paper_bgr": [185.32, 204.9, 217.87],
+    "drawing_zones_mm": [
+      [
+        [205, 408], [345, 408], [462, 345], [962, 345], [962, 690], [938, 690], [938, 752], [752, 752], [752, 724],
+        [600, 722], [480, 712], [205, 712]
+      ]
+    ]
   },
   "border": {
     "sides": {
@@ -75,10 +81,11 @@
       "right": {"axis_mm": [1115.8, 1115.8], "range_mm": [80, 957]}
     },
     "start_in_mosaic_mm": {"left": 74.5, "right": 1121.0, "top": 72.8, "bottom": 961.5},
-    "span_in_mosaic_mm": {"vertical": [110, 930], "horizontal": [110, 1090]},
+    "span_in_mosaic_mm": {"left": [110, 930], "right": [110, 930], "top": [110, 1090], "bottom": [110, 1090]},
     "thin_line_mm": 6.2,
     "colour_sample_px": {"horizontal": [1000, 9000], "vertical": [1000, 8000]},
-    "thick_line_edges_mm": [["cs", 0, [0, 3.12]], ["ca", 1, [0, 3.04]], ["cd", 0, [1043.77, 1046.73]], ["cb", 1, [884.89, 887.96]]]
+    "thick_line_edges_mm": [["cs", 0, [0, 3.12]], ["ca", 1, [0, 3.04]], ["cd", 0, [1043.77, 1046.73]], ["cb", 1, [884.89, 887.96]]],
+    "ink_threshold": 70
   },
   "scale_bar": {
     "ticks_mm": [0, 10, 20, 40, 60, 80, 100.0],
@@ -133,7 +140,9 @@
     "skeleton_window_mm": [150, 265, 910, 700],
     "building_area_mm": [150.0, 275.0, 960.0, 700.0],
     "scale": "1:50",
-    "mm_per_metre": 20
+    "mm_per_metre": 20,
+    "cut_section": true,
+    "skip_lines_mm": [[900, 655, 9999, 9999]]
   },
   "classes": {
     "areas_mm": {"building": [160, 275, 900, 690], "key": [900, 660, 1045, 760]},
@@ -183,7 +192,10 @@
       },
       {
         "class": "legno|giallo",
-        "boxes": [[780, 408.6, 40, 0.8], [780, 417.6, 40, 0.9], [780, 466.5, 40, 1], [780, 475.7, 40, 0.9], [780, 533.6, 40, 1]]
+        "boxes": [
+          [780, 408.6, 40, 0.8], [780, 417.6, 40, 0.9], [780, 466.5, 40, 1], [780, 475.7, 40, 0.9],
+          [780, 533.6, 40, 1]
+        ]
       },
       {
         "class": "carta|calda",
@@ -226,28 +238,65 @@
       {"class": "parete_rosa", "boxes": [[520, 460, 671, 583]]}
     ],
     "ground_line_x_mm": [160, 173, 330, 440, 590, 686, 686.1, 860.4, 860.5, 897, 897.1, 900],
-    "ground_line_y_mm": [637.5, 634.2, 634.2, 636.5, 645.5, 645.8, 673, 673, 611, 611, 630, 630]
+    "ground_line_y_mm": [637.5, 634.2, 634.2, 636.5, 645.5, 645.8, 673, 673, 611, 611, 630, 630],
+    "new_file": null,
+    "twin_file": null,
+    "unified": {
+      "legno_chiaro": [
+        "Orditura del tetto, trave di colmo, panche",
+        ["z07:legno_chiaro", "z07:legno", "z15:legno_chiaro", "z08:legno_panca"]
+      ],
+      "legno_medio": [
+        "Capriata, travi tagliate, ballatoi, sottopalco",
+        [
+          "scheletro:legno", "z05:legno", "z12:legno", "z12:legno_chiaro", "z12:legno_giallo", "z13:legno_chiaro",
+          "z08:ombra_sul_legno"
+        ]
+      ],
+      "legno_ocra": ["Colonnine e lesene dei palchi, boccascena", ["z09:legno", "z11:legno_chiaro"]],
+      "coppo": ["Coppi", ["z15:coppo", "z05:coppo"]],
+      "mattoni": ["Mattoni in vista", ["z07:mattoni_in_vista"]],
+      "marmo": ["Marmo dei gradini", ["z02:marmo"]],
+      "boiserie": ["Rivestimento della platea", ["z10:boiserie"]],
+      "zoccolo": ["Zoccolo della platea", ["z10:zoccolo_parete"]],
+      "telaio": ["Telaio della porta di platea", ["z10:telaio_porta"]],
+      "rosone_fondo": ["Fondo dei rosoni", ["z11:rosone_fondo"]],
+      "rosone_petalo": ["Petali dei rosoni", ["z11:rosone_petalo"]],
+      "inchiostro_seppia": ["Inchiostro della squadratura", ["z14:inchiostro_seppia"]]
+    },
+    "wood_share": {"legno_chiaro": 0.32, "legno_medio": 0.58},
+    "zones_not_measured": ["z01"]
   },
   "pens": [
     {"name": "sezione", "width_mm": 0.39, "colour": "#987e6e"},
-    {"name": "vista", "width_mm": 0.28, "colour": "#b39882"},
-    {"name": "fine", "width_mm": 0.27, "colour": "#c5b5a0"},
+    {"name": "vista", "width_mm": 0.28, "colour": "#b39882"}, {"name": "fine", "width_mm": 0.27, "colour": "#c5b5a0"},
     {"name": "legno", "width_mm": 0.27, "colour": "#9d836f"},
     {"name": "grafite", "width_mm": 0.33, "colour": "#857d70"},
     {"name": "matita", "width_mm": 0.43, "colour": "#6b6155"},
     {"name": "matita_fine", "width_mm": 0.33, "colour": "#6b6155"},
     {"name": "ornato", "width_mm": 0.16, "colour": "#86745b"},
-    {"name": "ombra", "width_mm": 0.16, "colour": "#857d70"},
-    {"name": "coppo", "width_mm": 0.33, "colour": "#947468"},
+    {"name": "ombra", "width_mm": 0.16, "colour": "#857d70"}, {"name": "coppo", "width_mm": 0.33, "colour": "#947468"},
     {"name": "ornato_fine", "width_mm": 0.1, "colour": "#86745b"}
   ],
-  "greys": {"steps": [186, 176, 166, 156, 146, 136, 126, 116]},
-  "lettering": {"asterisk_mm": [1.75, 1.6, 0.2]},
+  "greys": {"steps": [186, 176, 166, 156, 146, 136, 126, 116], "glass_by_level": false},
+  "lettering": {
+    "asterisk_mm": [1.75, 1.6, 0.2],
+    "body_mm": [13.8, 6.9],
+    "width_scale": 1.03,
+    "border_to_x_mm": 1044,
+    "border_ends": "reflect",
+    "twin_row": null,
+    "colours": null,
+    "level_marks_zone": "z14",
+    "sheet_program": "scripts/67_scritte.py",
+    "rows_file": "data/scritte.json"
+  },
   "zones": {
     "names": [
       "z01", "z02", "pilota_a", "z04", "z05", "z06", "z07", "z08", "z09", "z10", "z11", "z12", "z13", "z14", "z15",
       "z16"
-    ]
+    ],
+    "pilot": ["pilota_a", "pilota_b"]
   },
   "checks": {
     "sepia_figure": [
@@ -270,12 +319,110 @@
       [158, 335, 238, 383], [165, 412, 245, 460], [165, 520, 245, 568], [200, 555, 330, 640], [290, 410, 370, 458],
       [405, 440, 485, 488], [380, 278, 460, 326], [610, 440, 690, 488], [590, 590, 690, 650], [740, 330, 880, 414],
       [680, 600, 880, 680], [840, 560, 960, 632], [600, 430, 640, 454], [200, 310, 260, 346], [160, 405, 195, 440]
-    ]
+    ],
+    "ruled_lines": {
+      "terra dell'edificio": ["o", 708.3, 708.4, 252, 408],
+      "solaio piano nobile, sotto": ["o", 625, 625, 252, 484],
+      "solaio secondo piano": ["o", 533.3, 533.3, 266, 388],
+      "solaio del sottotetto": ["o", 449.3, 449.3, 408, 690],
+      "soffitto della sala": ["o", 464.8, 464.8, 430, 692],
+      "ballatoio alto, solaio": ["o", 502.5, 502.5, 768, 930],
+      "colmo, filo basso": ["o", 361.5, 361.5, 470, 935],
+      "fondo della fossa": ["o", 747.2, 747.2, 764, 932],
+      "muro di fondo, interno": ["v", 934.4, 934.6, 460, 685],
+      "muro di fondo, esterno": ["v", 947, 947, 460, 683],
+      "muro della sala, sinistra": ["v", 391.7, 391.7, 408, 530],
+      "muro della sala, destra": ["v", 403.2, 403.2, 402, 530],
+      "fossa, fianco destro": ["v", 934.3, 934.3, 693, 745],
+      "platea, filo sinistro": ["v", 486.3, 486.3, 630, 706],
+      "parete del foyer": ["v", 264.7, 264.7, 552, 622],
+      "tabella, riga 2": ["o", 826.7, 827, 978, 1104],
+      "tabella, riga 3": ["o", 863.2, 863.2, 978, 1104],
+      "tabella, riga 4": ["o", 897.4, 897.6, 978, 1104],
+      "tabella, riga 5": ["o", 917.5, 917.7, 978, 1104],
+      "tabella, fianco sinistro": ["v", 976.3, 976.3, 822, 948],
+      "tabella, fianco destro": ["v", 1107, 1107.7, 822, 948]
+    },
+    "border_lines": {
+      "squadratura alto": ["o", 73.3, 76.5, 90, 1105],
+      "squadratura basso": ["o", 960, 961.5, 90, 1105],
+      "squadratura sinistra": ["v", 75, 74.5, 90, 945],
+      "squadratura destra": ["v", 1118.5, 1118.5, 90, 945]
+    },
+    "reflections": [
+      ["Lampada e finestra vicino al titolo", [150, 90, 370, 200], [185, 152, 340, 196]],
+      ["Quadro in alto a destra", [740, 95, 960, 205], [750, 100, 950, 200]],
+      ["Ombra di chi fotografa, in basso", [300, 790, 520, 900], [305, 795, 515, 895]]
+    ],
+    "sheet_width_px": 2600,
+    "mosaic_crops": [
+      ["Titolo", 168, 112, 129, 47], ["Capriata", 275, 425, 129, 47], ["Palchi con il fregio", 560, 560, 129, 47],
+      ["Platea con le poltrone", 540, 670, 129, 47], ["Tabella", 975, 818, 129, 47],
+      ["Scala grafica", 850, 915, 129, 47], ["Sezione chiave", 978, 745, 129, 47],
+      ["Testo in basso", 420, 938, 129, 47]
+    ],
+    "relief_sheet": {
+      "zones": [
+        ["Intestazione della tabella", 1022, 812], ["Palchi con il fregio", 560, 560], ["Capriata", 280, 432],
+        ["Testo in basso", 560, 951]
+      ]
+    },
+    "axes_rows_mm": [330, 775],
+    "line_views_mm": [
+      ["Palchi, primo ordine", 540, 500], ["Nodo della capriata", 238, 344], ["Orditura del tetto", 372, 296],
+      ["Ballatoio e porta", 730, 398], ["Tabella", 902, 746], ["Finestra e gradinata", 492, 408],
+      ["Orditura, zona scura", 480, 335], ["Palchi, secondo ordine e boccascena", 602, 534],
+      ["Scala grafica", 777, 845], ["Sezione chiave", 938, 684]
+    ],
+    "line_areas_mm": {
+      "orditura": [330, 284, 676, 376],
+      "falda_bassa": [181, 340, 270, 392],
+      "volta": [330, 376, 626, 391],
+      "palchi": [407, 442, 686, 600],
+      "torre": [686, 284, 877, 560],
+      "corsi_muro": [622, 313, 631, 378],
+      "platea": [407, 600, 686, 648]
+    },
+    "accent_views_mm": [
+      ["Fregio del terzo ordine", [541, 485, 577, 512]], ["Poltrone della platea", [446, 616, 482, 643]],
+      ["Muro sezionato e finestra, secondo piano", [292, 415, 328, 442]],
+      ["Riquadri del boccascena", [621, 476, 657, 503]], ["Coppi e legni del tetto", [342, 283, 378, 310]]
+    ],
+    "windows": [
+      {
+        "name": "riga in basso",
+        "x_mm": [56, 1138],
+        "y_mm": [950, 982],
+        "rows_mm": [[960, 976]],
+        "window_mm": 25,
+        "search_mm": 4,
+        "references": ["213400", "213405", "213408"],
+        "photos": [
+          "213546", "213548", "213552", "213555", "213558", "213601", "213604", "213607", "213610", "213611", "213615",
+          "213618"
+        ]
+      }
+    ],
+    "sheet_zones": {
+      "size_mm": [85, 52],
+      "zones": [
+        ["Titolo", 172, 110], ["Capriata del tetto", 280, 425], ["Palchi con il fregio", 560, 545],
+        ["Tabella", 985, 815], ["Scala grafica", 868, 905], ["Testo in basso", 560, 932]
+      ]
+    }
   },
   "output": {
     "title": "Progetto di sistemazione del Teatro Sociale di Valenza, sezione longitudinale",
     "file_name": "teatro_sociale_sezione",
     "description": "Sezione longitudinale in scala 1:50, ridisegnata per elementi dalle fotografie della tavola di tesi (Politecnico di Torino, Facoltà di Architettura, 1989-90). Unità: millimetri del foglio, 20 mm = 1 m. Le scritte sono tracciati: non serve nessun carattere installato.",
     "short_title": "Teatro Sociale di Valenza, sezione longitudinale"
-  }
+  },
+  "relief": {"max_pairs": 260},
+  "light": {"seed_from_wide": false},
+  "mosaic": {"glint_limit": null, "view_glint": null, "drop_shifted_views": false},
+  "features": {"coarse_reduction": 5},
+  "growth": {"rigid_pose": false, "anchor_to_wide": false},
+  "global": {"shape_weight": 0},
+  "axes": {"max_slope": 0.0045, "origin_shift_mm": [0, 0]},
+  "figures": {"crop_px": [279, 255, 12722, 10823], "version": "_seppia_scritte"}
 }

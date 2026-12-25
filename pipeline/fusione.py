@@ -114,7 +114,7 @@ class Foto:
         ) * v[..., None].astype(np.uint8)
 
 
-def bordo(p, v, m=500):
+def bordo(p, v, m=500 / NORM):
     return np.where(
         v,
         np.clip(
@@ -288,8 +288,15 @@ class Fusione:
             den[c] += g
             rs[c] += g * res
             usate.append(n)
-        o = s.basse(ar, w, h) + num / np.maximum(den, 0.02)[..., None]
+        b = s.basse(ar, w, h)
+        o = b + num / np.maximum(den, 0.02)[..., None]
         k = round(mg * ppm)
+        lu = progetto("mosaic.glint_limit")
+        # slivers of light: nothing can be lighter than the paper (1) or than the lightest area within 1.5 mm
+        if lu is not None:
+            z = round(ppm * 3) | 1
+            t = np.maximum(cv2.dilate((b @ PESI).astype(np.float32), np.ones((z, z), np.uint8)), 1) + lu
+            o = o * np.minimum(1, t / np.maximum(o @ PESI, 1e-3))[..., None]
         W_, H_ = round((area[2] - area[0]) * ppm), round((area[3] - area[1]) * ppm)
         c = np.s_[k : k + H_, k : k + W_]
         return o[c], (rs / den)[c], usate
@@ -307,18 +314,19 @@ class Fusione:
 
 
 PESI = np.float32([0.4, 0.45, 0.15])
-SAGOMA = np.array(progetto("sheet.building_mm"), float)  # the building, without the ground
+# polygons where the shadows of the waves are NOT removed from the ink map
+DISEGNO = [np.array(p, float) for p in progetto("sheet.drawing_zones_mm")]
 
 
 def fondo_inchiostro(C):
-    """paper background at 2 px/mm for the ink map: morphological closing of 6.5 mm on the consensus outside
-    the building, 1 inside
+    """Paper background at 2 px/mm for the ink map: 6.5 mm morphological closing on the consensus outside the
+    drawn areas, 1 inside.
     """
     l = cv2.morphologyEx(
         G(C @ PESI, 1.2), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))
     )
     l = np.clip(G(l, 3), 0.7, 1.3)
     m = np.zeros(l.shape, np.float32)
-    cv2.fillPoly(m, [np.round((SAGOMA - AREA[:2]) * PB).astype(np.int32)], 1)
+    [cv2.fillPoly(m, [np.round((p - AREA[:2]) * PB).astype(np.int32)], 1) for p in DISEGNO]
     m = G(m, 3)
     return l * (1 - m) + m

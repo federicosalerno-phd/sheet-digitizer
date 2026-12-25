@@ -16,8 +16,10 @@ from scipy.optimize import least_squares
 from scipy.special import erf
 from scipy.ndimage import map_coordinates
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-s = importlib.util.spec_from_file_location("el", R + "/pipeline/70_elementi.py")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
+
+s = importlib.util.spec_from_file_location("el", METODO + "/70_elementi.py")
 E = importlib.util.module_from_spec(s)
 s.loader.exec_module(E)
 FU = E.FU

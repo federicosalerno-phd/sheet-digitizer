@@ -1,28 +1,38 @@
-"""Shared palette of the fill classes, in several versions.
+"""Shared palette of the classes, in three versions.
 
-Usage: 78_tavolozza.py [STRENGTH] [--accento A] [--scuro S]
-Reads: work/pilota/tavolozza_letta.json (colours read on the pilot zone). Writes: vector/model/tavolozza.json
-STRENGTH of the tint: 0 = white paper, 1 = the sheet as it is; if missing, the value already written stays
-(0.4 at first).
-foglio: colours as read. seppia_leggera = foglio x (white / paper) x tint, tint = 1 - strength x (1 - paper / white).
-carta_bianca = finished colours of seppia_leggera moved to white paper with E.su_carta (same OKLCH hue,
-lightness in the ratio of the papers): "tinta_da" tells the drawing code. The plain product by the factor gave
-blue greys and lilac pinks.
-accento (chroma of the fills in OKLCH, 1 = unchanged) and accento_scuro (largest drop in lightness, share) are
-in versioni.seppia_leggera and are applied by E.accenta (70_elementi.py) when drawing: the colours stored here
-carry no accent.
-penne: copy derived from PENNE of 70_elementi.py with E.penne, for readers of the JSON only. Pens are changed in
-70_elementi.py, then this script is run again.
+Usage: 78_tavolozza.py [STRENGTH] [--accento A] [--scuro S]        -> vector/model/tavolozza.json (STRENGTH of the tint, 0 = white paper, 1 = the sheet as it is today; if missing, the written one stays, 0.4 at the start)
+foglio: colours as read (work/pilota/tavolozza_letta.json, frozen from the pilot area), plus the classes of the files named in classes.new_file and classes.twin_file of project.json (they cannot change the existing ones). seppia_leggera = foglio x (white / paper) x tint, tint = 1 - strength x (1 - paper / white).
+carta_bianca = finished colours of seppia_leggera moved onto white paper with E.su_carta (same OKLCH hue, lightness in the ratio of the papers): "tinta_da" tells whoever draws. The plain product by the factor gave blue greys and lilac pinks; its "fattore" stays written for the drafts of a zone.
+accento (OKLCH chroma of the fills, 1 = as is) and accento_scuro (maximum drop of lightness, share) are in versioni.seppia_leggera; if not given, the written ones stay. E.accenta (70_elementi.py) applies them when drawing: the colours in this file have no accent.
+penne: copy derived from PENNE of 70_elementi.py with E.penne, for whoever reads only the JSON; driver and union do not use it. Pens are changed only in 70_elementi.py, then this script is run again.
 """
 
 import sys, os, json, importlib.util
 import numpy as np
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
+from comune import progetto
+
 U = R + "/vector/model/tavolozza.json"
 L = json.load(open(R + "/work/pilota/tavolozza_letta.json", encoding="utf8"))
+NUOVE, GEM = progetto("classes.new_file"), progetto("classes.twin_file")
+L["classi"].update(
+    {
+        k: v
+        for k, v in (json.load(open(NUOVE, encoding="utf8"))["classi"] if NUOVE else {}).items()
+        if k not in L["classi"]
+    }
+)
+L["classi"].update(
+    {
+        k: v["foglio"]
+        for k, v in (json.load(open(GEM, encoding="utf8"))["unificate"] if GEM else {}).items()
+        if k not in L["classi"]
+    }
+)
 BIANCO = np.array([243.0, 242, 238])
-_s = importlib.util.spec_from_file_location("elementi", R + "/pipeline/70_elementi.py")
+_s = importlib.util.spec_from_file_location("elementi", METODO + "/70_elementi.py")
 E = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(E)
 rgb = lambda h: np.array([int(h[i : i + 2], 16) for i in (1, 3, 5)], float)

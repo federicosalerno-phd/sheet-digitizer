@@ -1,17 +1,23 @@
-"""Rooms: every room or opening as a closed shape, with the vertices of the skeleton.
+"""Rooms: every room or space as a closed shape, with the vertices of the skeleton.
 
-Usage: 84_ambienti.py ROOT
-Writes: vector/model/ambienti.json, checks/11d_ambienti.jpg
-A room is a sequence of pieces: L(id, da, a) follows the contour of the skeleton piece from the vertex nearest
-to 'da' to the one nearest to 'a' (the shorter way); (x, y) is a point: each coordinate takes the equal one of
-the skeleton or of a construction line if it lies within 0.35 mm; y (or x) may be the name of an oblique.
+Usage: 84_ambienti.py
+Writes: vector/model/ambienti.json and checks/11d_ambienti.jpg.
+A room is a round of pieces: L(id, from, to) follows the outline of the skeleton piece from the vertex nearest to 'from' to the one nearest to 'to' (along the shorter stretch);
+(x, y) is a point: each coordinate goes onto the equal one of the skeleton or of a construction line if it lies within 0.35 mm; y (or x) can be the name of a slanted line.
 """
 
 import sys, os, json
 import numpy as np, cv2
 
-R = sys.argv[1]
-sys.path.insert(0, R + "/pipeline")
+sys.path.insert(
+    0,
+    os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+        "pipeline",
+    ),
+)
+from tavola import R, METODO
+
 cv2.setNumThreads(4)
 from forme import anelli, poligono
 

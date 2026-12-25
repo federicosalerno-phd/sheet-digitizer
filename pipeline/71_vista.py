@@ -16,7 +16,9 @@ _n = cv2.getNumThreads()
 from comune import progetto
 
 cv2.setNumThreads(_n)
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
+
 x0, y0, x1, y1, p = map(float, sys.argv[1:6])
 us = os.path.join(R, sys.argv[7] if len(sys.argv) > 7 else "work/pilota", sys.argv[6])
 os.makedirs(os.path.dirname(us), exist_ok=True)
@@ -24,11 +26,32 @@ M = np.array(json.load(open(os.path.join(R, "vector/assi.json")))["matrice_mosai
 I = np.linalg.inv(M)
 q = (I @ np.array([[x0, x1, x0, x1], [y0, y0, y1, y1], [1, 1, 1, 1]]))[:2]
 a, b = q.min(1) - 3, q.max(1) + 3
+# wide view (the whole sheet): the raster of the drawing, already in its axes, is scaled down; at 16 px/mm the
+# sheet would exceed 3 GB
+if p < 10:
+    from comune import ORIGINE
+
+    D = cv2.imread(os.path.join(R, "work/disegno_colore.png"))
+    D = cv2.GaussianBlur(D, (0, 0), 0.35 * 10 / p)
+    w, h = round((x1 - x0) * p), round((y1 - y0) * p)
+    k = 10 / p
+    o = cv2.warpAffine(
+        D,
+        np.float64(
+            [[k, 0, (x0 - ORIGINE[0]) * 10 + 0.5 * k - 0.5], [0, k, (y0 - ORIGINE[1]) * 10 + 0.5 * k - 0.5]]
+        ),
+        (w, h),
+        flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+        borderMode=cv2.BORDER_REPLICATE,
+    )
+    cv2.imwrite(us + "_colore.png", o)
+    json.dump(dict(origine=[x0, y0], ppm=p, dim=[w, h]), open(us + ".json", "w"))
+    sys.exit()
 subprocess.check_call(
     [
         sys.executable,
         "-I",
-        os.path.join(R, "pipeline/33_zona.py"),
+        os.path.join(METODO, "33_zona.py"),
         *["%.3f" % v for v in (*a, *b)],
         str(p),
         us + "_carta",

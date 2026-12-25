@@ -1,12 +1,12 @@
 """Map of the colour classes of the building, one index per pixel (10 px/mm, axes of the drawing).
 
-Usage: 80_classi.py ROOT
-Reads: work/disegno_colore.png. Writes: work/classi.png (indices), work/classi.json (palette, origin),
-checks/11a_classi.jpg
-Colour and texture are measured WITHOUT the printed lines: the sepia line (local red higher than its
-surroundings) is removed from the mean. Every pixel then goes to the nearest class (one Gaussian per class, on
-a, b, L and grain, samples in CAMPIONI). The waves of the paper change only L, and little: in the distance L
-counts with a minimum deviation of 2.5, a and b do not.
+Usage: 80_classi.py
+Reads work/disegno_colore.png; writes work/classi.png (indices), work/classi.json (palette, origin), checks/11a_classi.jpg.
+
+Colour and texture are measured WITHOUT the printed lines: the sepia line (local red higher than its surroundings) is removed from the mean.
+Then each pixel goes to the nearest class (one Gaussian per class, on a, b, L and grain, samples in CAMPIONI).
+The waves of the paper change only L, and slightly: in the distance L counts with a minimum deviation of 2.5, a and b do not.
+
 """
 
 import sys, os, json, time
@@ -19,7 +19,8 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from comune import progetto, ORIGINE
 
 cv2.setNumThreads(6)
-R = sys.argv[1]
+from tavola import R
+
 t0 = time.time()
 OX, OY, P = *ORIGINE, 10
 ZONE = {"edificio": progetto("classes.areas_mm.building"), "chiave": progetto("classes.areas_mm.key")}

@@ -17,7 +17,7 @@ from geometria import *
 
 fd, wk, out = sys.argv[1:4]
 R = json.load(open(os.path.join(wk, "registration.json")))
-J = R["foto"]
+J = registrate(R["foto"])
 ns = list(J)
 fl = foto(fd)
 A = R["area_utile_mm"]
@@ -29,8 +29,8 @@ cam = {n: Cam(P[n]) if ril else CamH(J[n]) for n in ns}
 PASSO = 5
 SIG = 2.2
 COPERTURA = 5
-MAXCOPPIE = 260
-fine = {n: J[n]["px_mm"] >= 30 for n in ns}
+MAXCOPPIE = progetto("relief.max_pairs")
+fine = {n: J[n]["px_mm"] * NORM >= 30 for n in ns}
 T0 = time.time()
 
 
@@ -199,7 +199,7 @@ def lk(Ia, Ib, ppm, D, giri):
 # two processes, half each: PARTE=0/2 and PARTE=1/2 write OUTPUT_0.npz and OUTPUT_1.npz, which 22 joins
 PT, NPT = map(int, os.environ.get("PARTE", "0/1").split("/"))
 scelte = scelte[PT::NPT]
-cv2.setNumThreads(4 // NPT)
+cv2.setNumThreads(min(3, 4 // NPT))
 if NPT > 1:
     out = out.replace(".npz", "_%d.npz" % PT)
 TM = [0.0]
@@ -230,16 +230,22 @@ for t, (a, b) in enumerate(scelte):
     iu, iv = ((u + 0.5) // q).astype(int), ((v + 0.5) // q).astype(int)
     ok = (iu >= 0) & (iv >= 0) & (iu < F.shape[1]) & (iv < F.shape[0])
     x, y, u, v, iu, iv = [z[ok] for z in (x, y, u, v, iu, iv)]
+    # in pieces: cv2.remap does not accept more than 32767 rows
     f = F[iv, iu]
     S = np.stack([z[iv, iu] for z in g], -1)
     c = cc[iv, iu]
-    bk = cv2.remap(
-        B.astype(np.float32),
-        (iu + f[:, 0] / q)[None].astype(np.float32),
-        (iv + f[:, 1] / q)[None].astype(np.float32),
-        cv2.INTER_LINEAR,
-        borderValue=(99, 99),
-    )[0]
+    bk = np.concatenate(
+        [
+            cv2.remap(
+                B.astype(np.float32),
+                (iu + f[:, 0] / q)[None, z : z + 30000].astype(np.float32),
+                (iv + f[:, 1] / q)[None, z : z + 30000].astype(np.float32),
+                cv2.INTER_LINEAR,
+                borderValue=(99, 99),
+            )[0]
+            for z in range(0, len(f), 30000)
+        ]
+    )
     # 25: mean gradient of 5 levels over 40
     pu, pv = iu * q + q // 2, iv * q + q // 2
     x, y = X0 + (iu * q + q / 2 + i0) / ppm, Y0 + (iv * q + q / 2 + j0) / ppm

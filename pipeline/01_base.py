@@ -2,6 +2,8 @@
 
 Usage: 01_base.py PHOTOS WORK
 Writes: WORK/bordi.json (px points for each side); prints the deviation of each side from a straight line.
+A side outside the picture (frame.virtual_side) is not measured: points are placed on the line between its two corners,
+given in frame.corners_px even outside the photo; 01c_cornice.py then corrects them with the other photos.
 """
 
 import sys, os
@@ -26,14 +28,23 @@ G = dict(
     left=("BL", "TL", list(progetto("frame.sides.left.offset_px")), progetto("frame.sides.left.range")),
 )
 res = {}
+VIRT = progetto("frame.virtual_side")
+FIN = progetto("frame.search_px")
+K0 = progetto("camera.lens_start")
 for nome, (a, b, gu, (t0, t1)) in G.items():
+    if nome == VIRT:
+        e = undist(np.array([P[a], P[b]], float), K0)
+        u = np.linspace(0.02, 0.98, 60)[:, None]
+        res[nome] = redist(e[0] + u * (e[1] - e[0]), K0).tolist()
+        print(nome, "fuori inquadratura: retta fra gli angoli")
+        continue
     a, b = np.array(P[a], float), np.array(P[b], float)
     d = b - a
     L = np.linalg.norm(d)
     d /= L
     n = np.array([-d[1], d[0]])
     t = np.arange(t0 * L, t1 * L, 2.0)
-    s = np.arange(-14, 14.01, 0.25)
+    s = np.arange(-FIN, FIN + 0.01, 0.25)
     off = np.interp(t / L, *zip(*gu))
     X = a + t[:, None, None] * d + (off[:, None] + s)[..., None] * n
     v = cv2.remap(g, X[..., 0].astype(np.float32), X[..., 1].astype(np.float32), cv2.INTER_LINEAR)

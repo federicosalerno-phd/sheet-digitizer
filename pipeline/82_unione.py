@@ -17,8 +17,10 @@ built again the number changes, the box does not.
 
 import sys, os, json, math, glob, argparse, importlib.util, subprocess, tempfile, shutil, collections, time, re
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-s = importlib.util.spec_from_file_location("elementi", R + "/pipeline/70_elementi.py")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
+
+s = importlib.util.spec_from_file_location("elementi", METODO + "/70_elementi.py")
 E = importlib.util.module_from_spec(s)
 s.loader.exec_module(E)
 np, cv2 = E.np, E.cv2
@@ -62,10 +64,10 @@ def carica(avvisi):
     col = dict(base)
     col.update({k: v["foglio"] for k, v in CL.get("unificate", {}).items()})
     nuove = {}
-    S = E.leggi(R + "/vector/model/scheletro.json")
+    S = E.leggi(R + "/vector/model/scheletro.json") if progetto("drawing.cut_section") else {}
     forme, proto, ist, saltate, caricate = [], {}, [], [], []
     for k in ("forme", "sezionati_in_legno", "terreno"):
-        for q in sorted(S[k], key=lambda q: q["z"]):
+        for q in sorted(S.get(k, []), key=lambda q: q["z"]):
             forme.append(dict(q, zona="scheletro", z=E.SEZIONE, zs=q["z"]))
     altri = {}
     for f in [
@@ -705,7 +707,9 @@ def svg(M, ver, file, scritte=True):
         t = open(R + "/out/testi.svg", encoding="utf8").read()
         te = t[
             t.index('<g id="testo-tracciati">') : (
-                t.index('<g id="segni-di-quota">') if "z14" in M["caricate"] else t.rindex("</svg>")
+                t.index('<g id="segni-di-quota">')
+                if progetto("lettering.level_marks_zone") in M["caricate"]
+                else t.rindex("</svg>")
             )
         ]
         te = re.sub(r'(fill|stroke)="(#[0-9a-f]{6})"', lambda m: '%s="%s"' % (m.group(1), ft(m.group(2))), te)
@@ -967,7 +971,9 @@ def analisi(M):
                 [E.appiana(E.da_comune(h), 0.3) for h in q.get("fori", [])],
             ).buffer(0),
         )
-        for q in E.leggi(R + "/vector/model/ambienti.json")["forme"]
+        for q in (
+            E.leggi(R + "/vector/model/ambienti.json") if progetto("drawing.cut_section") else {"forme": []}
+        )["forme"]
     ]
     parti = lambda g: [p for p in getattr(g, "geoms", [g]) if p.area > 0]
     for n, i, g in amb:
@@ -1057,7 +1063,7 @@ def misura_toni(M):
         else:
             chi.append(("f", r["n"]))
     G = collections.defaultdict(list)
-    for a, z in zip(t[:-1], t[1:]):
+    for a, z in zip(t[:-1], t[1:]) if len(v) else ():
         q = P[v[a]]
         if (
             q["classe0"]
@@ -1144,7 +1150,7 @@ def misura_classi(M):
     for q in P:
         if q["classe"]:
             N[(q["zona"], q["classe0"], q["classe"])] += 1
-    for a, z in zip(t[:-1], t[1:]):
+    for a, z in zip(t[:-1], t[1:]) if len(v) else ():
         q = P[v[a]]
         k = (q["zona"], q["classe0"], q["classe"])
         A[k] += z - a

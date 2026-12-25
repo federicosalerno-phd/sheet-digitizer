@@ -1,12 +1,8 @@
-"""Weights of the views (4 mm cells) and full mosaic at 10 px/mm, in 100 mm tiles.
-Weight = (sharpness x resolution/(resolution + 15) x absence of reflection)^8, normalised. Bright light
-(positive deviation above 0.16): view excluded. Reflection: deviation of the view from the consensus at
-a scale of 1.5 mm; above about 0.04 the view leaves (threshold four times wider in the close-ups, where
-the reflection is blurred and does not enter the high frequencies).
+"""Weights of the views (4 mm cells) and whole mosaic at 10 px/mm, in 100 mm tiles.
 
-Usage: 32_fondi.py WORK OUT [solo_pesi]
-Writes: WORK/pesi.npy, OUT/mosaico_colore_10ppmm.png, OUT/mosaico_inchiostro_10ppmm.png,
-OUT/copertura.png, OUT/mosaico.json, JPG previews
+Weight = (sharpness x resolution/(resolution + 15) x absence of glare)^8, normalised. Bright glare (positive maximum of the deviation above 0.16): view excluded. Glare: deviation of the view from the consensus at a scale of 1.5 mm; above about 0.04 the view is dropped (threshold four times wider in the close-ups, where the glare is blurred and does not enter the high frequencies).
+With mosaic.drop_shifted_views, the shifted views in WORK/fuori_consenso.npz (31c) have zero weight in the marked cells.
+Usage: 32_fondi.py WORK OUT [solo_pesi]   writes WORK/pesi.npy, OUT/mosaico_colore_10ppmm.png, mosaico_inchiostro_10ppmm.png, copertura.png, mosaico.json, JPG previews
 """
 
 import sys, os
@@ -18,6 +14,7 @@ import time
 # wider threshold where there is a stroke
 wk, out = sys.argv[1:3]
 T0 = time.time()
+GV = progetto("mosaic.view_glint")
 U = Fusione(wk)
 gh, gw = U.sp[U.N[0]].shape[:2]
 S = 8
@@ -29,6 +26,8 @@ Ct = np.sqrt(np.maximum(G(C.mean(-1) ** 2, 6) - G(C.mean(-1), 6) ** 2, 0))
 T = np.zeros((gh * S, gw * S), np.float32)
 T[:HB, :WB] = Ct
 so = 0.04 + 0.35 * cv2.resize(T, (gw, gh), interpolation=cv2.INTER_AREA)
+Cg = cv2.dilate(G(C.mean(-1), 1), np.ones((3, 3), np.uint8))
+tg = []
 for n in U.N:
     z = np.load(os.path.join(wk, "campioni", n + ".npz"))
     j0, i0 = int(z["j0"]), int(z["i0"])
@@ -56,12 +55,33 @@ for n in U.N:
     P.append(
         np.clip(Q[n], 0.2, 1)
         * fr
-        * np.exp(-((R / (so * (1 + 3 * np.clip((r - 20) / 20, 0, 1)))) ** 2) / 2 - (X / 0.16) ** 4)
+        * np.exp(-((R / (so * (1 + 3 * np.clip((r * NORM - 20) / 20, 0, 1)))) ** 2) / 2 - (X / 0.16) ** 4)
         * np.minimum(1, b * 4 + 0.02)
         * (b > 0)
         + 1e-3 * (r > 0) * fr
     )
-P = np.stack(P) ** 8.0
+    # thin light marks of a single view: compared at 0.5 mm with the lightest consensus within 0.75 mm (so a
+    # residual shift does not count)
+    if GV is not None:
+        # .45: gives way to another nearby photo, not to a wide one with five times less resolution
+        g = G(J.astype(np.float32), 1).mean(-1) - Cg[j0 : j0 + h, i0 : i0 + w]
+        g[cv2.erode(v.astype(np.uint8), np.ones((5, 5), np.uint8), borderValue=0) == 0] = 0
+        T[:] = 0
+        T[j0 : j0 + h, i0 : i0 + w] = g
+        X = T.reshape(gh, S, gw, S).max((1, 3))
+        P[-1] = P[-1] * np.maximum(np.exp(-((np.maximum(X, 0) / GV) ** 4)), 0.45)
+        tg.append((n, 100 * float((X > GV)[r > 0].mean())))
+if tg:
+    print("celle con segni chiari di una vista sola, % per vista: " + " ".join("%s %.1f" % t for t in tg))
+P = np.stack(P)
+fc = os.path.join(wk, "fuori_consenso.npz")
+# 31c: views still shifted from the consensus, kept out of the high frequencies in that area
+if progetto("mosaic.drop_shifted_views"):
+    z = np.load(fc)
+    assert [str(n) for n in z["nomi"]] == U.N
+    P[z["fuori"]] = 0
+    print("celle tolte da 31c: %d" % z["fuori"].sum())
+P = P**8.0
 P /= np.maximum(P.max(0), 1e-30)
 P[P < 0.01] = 0
 P = np.stack([G(p, 0.8) for p in P])
@@ -111,7 +131,7 @@ json.dump(
         formula="X = %g + (colonna + 0,5) / 10; Y = %g + (riga + 0,5) / 10  (centro del pixel; y verso il basso; origine del sistema nell'angolo esterno in alto a sinistra della cornice)"
         % (AREA[0], AREA[1]),
         colore_carta_bgr=[float(v) for v in U.carta * 1.12],
-        inchiostro="255 = carta, 0 = 40% della luce della carta; fuori dall'edificio il fondo locale e' tolto",
+        inchiostro="255 = carta, 0 = 40% della luce della carta; fuori dalle zone con disegno (sheet.drawing_zones_mm) il fondo locale e' tolto",
     ),
     open(f("mosaico.json"), "w"),
     indent=1,

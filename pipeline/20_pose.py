@@ -70,6 +70,7 @@ def scheda(rv, t, f, k):
 if __name__ == "__main__":
     wk = sys.argv[1]
     J = json.load(open(os.path.join(wk, "registration.json")))["foto"]
+    J = registrate(J)
     F = {}
     ang = np.array([[0, 0], [W - 1, 0], [W - 1, H - 1], [0, H - 1]], float)
     for n, v in J.items():

@@ -1,10 +1,8 @@
-"""Global adjustment with a lens that depends on the focus distance.
-k1(photo) = a + b * (px_mm / 58), with k2 = c and k3 = d shared. Observations: all the inliers of
-inlier.npz and, as a constraint, lines known to be straight (frame and border in the base photo,
-bottom edge of the frame in the close-ups of the text line).
+"""Global adjustment with a lens that depends on the focusing distance.
 
-Usage: 05e_globale_lente.py WORK MODE
-MODE: vincolata (writes globale.json) | pura (updates H_pura only, for comparison) | prova (compares models)
+k1(photo) = a + b * (px_mm / RIF), k2 = c, k3 = d shared. Observations: all the inliers of inlier.npz and, as constraints,
+the real straight lines (frame and border in the base, lower edge of the frame in the close-ups of the strip).
+Usage: 05e_globale_lente.py WORK MODE      MODE: vincolata (writes globale.json) | pura (updates only H_pura, for comparison) | prova (comparison between models)
 """
 
 import sys, os
@@ -18,7 +16,7 @@ Z = np.load(os.path.join(wk, "inlier.npz"))
 bordi = json.load(open(os.path.join(wk, "bordi.json")))
 ns = list(G["H"])
 Hs = {n: np.array(v) for n, v in G["H"].items()}
-sig = {n: float(scala_px_mm(Hs[n], C0)[0]) / 58 for n in ns}
+sig = {n: float(scala_px_mm(Hs[n], C0)[0]) / RIF for n in ns}
 N1 = np.array([[1 / F0, 0, -C0[0] / F0], [0, 1 / F0, -C0[1] / F0], [0, 0, 1]])
 N1i = np.linalg.inv(N1)
 rng = np.random.default_rng(0)
@@ -28,13 +26,17 @@ RT = [
     (BASE, np.array(v), 1 / progetto("photos.base_px_per_mm"))
     for n, v in json.load(open(os.path.join(wk, "rette_base.json"))).items()
     if n != "cornice " + progetto("frame.warped_side")
-] + [(n, np.array(v), 1 / 58) for n, v in json.load(open(os.path.join(wk, "rette_striscia.json"))).items()]
+] + [
+    (n, np.array(v), 1 / RIF)
+    for n, v in json.load(open(os.path.join(wk, "rette_striscia.json"))).items()
+    if n in Hs
+]
 
 
 def dirada(p, m=250):
     if len(p) <= m:
         return np.arange(len(p))
-    c = (p // 768).astype(int)
+    c = (p // CELLA).astype(int)
     c = c[:, 0] * 100 + c[:, 1]
     o = rng.permutation(len(p))
     o = o[np.argsort(c[o], kind="stable")]
@@ -81,7 +83,7 @@ def forma(M, n):
     m = np.linalg.norm(a)
     a, b = a / m, b / m
     c = a @ b
-    return np.array([np.sqrt(b @ b - c * c) - 1, c]) * W / 4 / (58 * sig[n])
+    return np.array([np.sqrt(b @ b - c * c) - 1, c]) * W / 4 / (RIF * sig[n])
 
 
 PF = 30

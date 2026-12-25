@@ -1,10 +1,9 @@
-"""Line of text along the bottom (close-ups 213546 to 213607): wood fills half of each photo and the
-features on the paper are few. Registration by correlation of the text band: the photo, rectified
-with the pose of 213610 (same stance, shifted), is searched along the band of the mid-distance
-photos already registered, then refined with an affine ECC.
+"""Strip of text at the bottom (bottom_text.photos): the wood fills half of the photo and there are few features on the paper.
 
-Usage: 04b_striscia.py PHOTOS WORK [VIEWS_FOLDER]
-Completes: WORK/iniziali.json
+Attached by correlation of the text band: the photo, straightened with the pose of bottom_text.pose_from (same grip, shifted),
+is searched along the band in the medium-distance photos already attached; then affine ECC.
+Usage: 04b_striscia.py PHOTOS WORK [VIEWS_FOLDER | rifinisci]     (completes iniziali.json)
+'rifinisci', after 04c_catena.py: each photo starts from its own pose and is attached again to the text of the wide photos if it is found within 12 mm.
 """
 
 import sys, os
@@ -48,11 +47,11 @@ def fascia(n, H, x0, x1, y0=Y0, y1=Y1):
 H_ = H
 
 
-def spiana(d, ok, atteso):
+def spiana(d, ok, atteso, largo=6):
     """row of the thick line (minimum of the mean over 3.2 mm) column by column, robust line plus parabola"""
     g = cv2.blur(np.where(ok, d, 0), (1, int(3 * pp)))
     a = int(4 * pp)
-    lo, hi = int((atteso - 6) * pp), int((atteso + 6) * pp)
+    lo, hi = max(0, int((atteso - largo) * pp)), int((atteso + largo) * pp)
     y = lo + cv2.GaussianBlur(g, (0, 0), 6)[lo:hi].argmin(0)
     x = np.arange(len(y))
     v = ok.mean(0) > 0.5
@@ -77,12 +76,29 @@ for n, x0, x1 in ((BASE, *progetto("bottom_text.x_range_mm")), *progetto("bottom
     d, ok = fascia(n, np.array(I["foto"][n]["H"]), x0, x1)
     yl = spiana(d, ok, progetto("bottom_text.line_y_mm") - Y0)
     rif[n] = (testo(d, yl), yl, x0)
-H610 = np.array(I["foto"][progetto("bottom_text.pose_from")]["H"])
-a610 = app(H610, undist(np.array([[250.0, 1000], [7900, 1000]]), k))
+PF, u8 = progetto("bottom_text.pose_from"), W / 8192
+if PF in I["foto"]:
+    H610 = np.array(I["foto"][PF]["H"])
+else:  # no photo of the strip attached: similarity from a point read by eye
+    q = progetto("bottom_text.start_pose")
+    c, s_ = (
+        np.cos(np.radians(q["degrees"])) / q["px_per_mm"],
+        np.sin(np.radians(q["degrees"])) / q["px_per_mm"],
+    )
+    A_ = np.array([[c, s_], [-s_, c]])
+    H610 = np.eye(3)
+    H610[:2, :2] = A_
+    H610[:2, 2] = np.array(q["point_mm"]) - A_ @ np.array(q["point_px"])
+a610 = app(H610, undist(np.array([[250.0, 1000], [7900, 1000]]) * u8, k))
 x0, x1 = a610[0, 0] + 1, a610[1, 0] - 1
+RIF_ = sys.argv[-1] == "rifinisci"
 viste = []
 YY0, YY1 = progetto("bottom_text.wide_band_mm")
 for n in progetto("bottom_text.photos"):
+    if RIF_:
+        H610 = np.array(I["foto"][n]["H"])
+        a610 = app(H610, undist(np.array([[250.0, 1000], [7900, 1000]]) * u8, k))
+        x0, x1 = max(a610[0, 0] + 1, progetto("bottom_text.x_range_mm")[0]), a610[1, 0] - 1
     d, ok = fascia(n, H610, x0, x1, YY0, YY1)
     yl = spiana(d, ok, progetto("bottom_text.line_y_mm") - YY0)
     t = testo(d, yl)
@@ -122,7 +138,7 @@ for n in progetto("bottom_text.photos"):
     A = np.vstack([cv2.estimateAffine2D(np.array(src), np.array(dst), ransacReprojThreshold=3)[0], [0, 0, 1]])
     H2 = A @ H610
     H2 /= H2[2, 2]
-    xa, xb = app(H2, undist(np.array([[250.0, 1500], [7900, 1500]]), k))[:, 0]
+    xa, xb = app(H2, undist(np.array([[250.0, 1500], [7900, 1500]]) * u8, k))[:, 0]
     print(
         n,
         "NCC %.3f (secondo %.3f) rif %s scala %.2f  x mm %.0f...%.0f" % (v, v2, r, s, xa, xb),
@@ -139,9 +155,32 @@ for n in progetto("bottom_text.photos"):
             np.vstack([q1[:, :w], q2[:, :w]]), 0, 6, 0, 1050 - w, cv2.BORDER_CONSTANT, value=255
         )
     )
+    if RIF_:
+        q = np.array([[x0, YY0 + 13], [x1, YY0 + 13]])
+        sp = np.linalg.norm(app(A, q) - q, axis=1).max()
+        ok = v > 0.3 and v > v2 * 1.25 and sp < 12
+        print("   spostata di %.1f mm: %s" % (sp, "riagganciata" if ok else "resta com'era"))
+        if ok:
+            I["foto"][n] = dict(H=H2.tolist(), a=r, n=0)
+        elif v < 0.3:
+            # faded text: only the height is corrected, with the thick line found again in the wide photo; x
+            # stays as given by the chain
+            d, ok = fascia(n, H610, x0, x1, YY0 - 6, YY1 + 6)
+            yl = spiana(d, ok, progetto("bottom_text.line_y_mm") - YY0 + 6, 11)
+            ry, rx = rif[BASE][1:]
+            xs = np.array([0.15, 0.85]) * d.shape[1]
+            a_ = YY0 - 6 + np.interp(xs, np.arange(len(yl)), yl) / pp
+            X = x0 + xs / pp
+            b_ = Y0 + np.interp((X - rx) * pp, np.arange(len(ry)), ry) / pp
+            m_ = np.polyfit(X, b_ - a_, 1)
+            print("   solo quota, dalla linea: %.1f e %.1f mm" % tuple(b_ - a_))
+            if np.abs(b_ - a_).max() < 12:
+                M = np.array([[1, 0, 0], [m_[0], 1, m_[1]], [0, 0, 1]]) @ H610
+                I["foto"][n] = dict(H=(M / M[2, 2]).tolist(), a=I["foto"][n]["a"], n=0)
+        continue
     if v > 0.4 and v > v2 * 1.25:
         I["foto"][n] = dict(H=H2.tolist(), a=r, n=0)
-if len(sys.argv) > 3:
+if len(sys.argv) > 3 and not RIF_:
     cv2.imwrite(os.path.join(sys.argv[3], "fasce.png"), np.vstack(viste))
 print("mancano", [n for n in fl if n not in I["foto"]])
 json.dump(I, open(os.path.join(wk, "iniziali.json"), "w"))

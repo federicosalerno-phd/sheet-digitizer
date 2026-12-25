@@ -7,7 +7,8 @@ Writes: work/pilota/ZONE.json (shapes), ZONE_misure.json, SHEET
 
 import sys, os, json, importlib.util, time
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
 
 
 def carica(n, f):
@@ -17,7 +18,7 @@ def carica(n, f):
     return m
 
 
-E = carica("elementi", R + "/pipeline/70_elementi.py")
+E = carica("elementi", METODO + "/70_elementi.py")
 from comune import SCARTO
 import numpy as np, cv2
 
@@ -225,7 +226,7 @@ def tutte(nomi=("pilota_a", "pilota_b")):
 
 if __name__ == "__main__":
     n = sys.argv[1]
-    nn = [q for q in ("pilota_a", "pilota_b") if os.path.exists(R + "/vector/zones/%s.py" % q)]
+    nn = list(progetto("zones.pilot"))
     Z = tutte(nn)
     tav = toni(Z)
     z, F = next(q for q in Z if q[0].nome == n)

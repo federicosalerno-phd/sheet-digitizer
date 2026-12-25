@@ -1,56 +1,45 @@
-"""Unified colour classes: table declared below, colour measured on the sheet (median of the interior pixels of all
-the shapes of the class, over all the zones).
+"""Unified colour classes: table in classes.unified of project.json, colour measured on the sheet (median of the inner pixels of all the shapes of the class, in all zones).
 
-Usage: 82c_classi.py
-Writes: vector/model/unione/classi.json, checks/20_classi.jpg
-The timbers lie on a single scale between the paper and the timber of the palette: read one by one they are almost
-paper, tinted pink by the nearby lines, and came out rosy instead of yellow. Coloured pastels: the colour is the
-pigment, that is the median of the more saturated half of the pixels; saturation is counted after dividing by the
-paper, otherwise a light blue on yellow paper looks like the least saturated pixel. The ochre timber is the one of
-the shared palette, confirmed by the median read (#bba78d). Paper, glass, pencil, cut timber and ground keep the
-colour of the shared palette.
+Usage: 82c_classi.py -> vector/model/unione/classi.json, checks/20_classi.jpg
+The woods lie on a single scale, between the paper and the wood of the palette: read one by one they are almost paper stained pink by the nearby lines, and came out pinkish instead of yellow. Coloured pastels: the colour is the pigment, that is the median of the more saturated half of the pixels; saturation is counted after dividing by the paper, otherwise a blue on yellow paper looks like the least saturated pixel. The ochre wood is that of the shared palette: the median read (#bba78d) confirms it.
+Paper, glass, pencil, cut wood and ground keep the colour of the shared palette.
 """
 
 import json, os, sys, collections, importlib.util, numpy as np, cv2
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-s = importlib.util.spec_from_file_location("unione", R + "/pipeline/82_unione.py")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
+
+s = importlib.util.spec_from_file_location("unione", METODO + "/82_unione.py")
 U = importlib.util.module_from_spec(s)
 s.loader.exec_module(U)
 E = U.E
 from PIL import Image, ImageDraw, ImageFont
+from comune import progetto
 
-UNI = {  # unified class: (what it is, [zone:class])
-    "legno_chiaro": (
-        "Orditura del tetto, trave di colmo, panche",
-        ["z07:legno_chiaro", "z07:legno", "z15:legno_chiaro", "z08:legno_panca"],
-    ),
-    "legno_medio": (
-        "Capriata, travi tagliate, ballatoi, sottopalco",
-        [
-            "scheletro:legno",
-            "z05:legno",
-            "z12:legno",
-            "z12:legno_chiaro",
-            "z12:legno_giallo",
-            "z13:legno_chiaro",
-            "z08:ombra_sul_legno",
-        ],
-    ),
-    "legno_ocra": ("Colonnine e lesene dei palchi, boccascena", ["z09:legno", "z11:legno_chiaro"]),
-    "coppo": ("Coppi", ["z15:coppo", "z05:coppo"]),
-    "mattoni": ("Mattoni in vista", ["z07:mattoni_in_vista"]),
-    "marmo": ("Marmo dei gradini", ["z02:marmo"]),
-    "boiserie": ("Rivestimento della platea", ["z10:boiserie"]),
-    "zoccolo": ("Zoccolo della platea", ["z10:zoccolo_parete"]),
-    "telaio": ("Telaio della porta di platea", ["z10:telaio_porta"]),
-    "rosone_fondo": ("Fondo dei rosoni", ["z11:rosone_fondo"]),
-    "rosone_petalo": ("Petali dei rosoni", ["z11:rosone_petalo"]),
-    "inchiostro_seppia": ("Inchiostro della squadratura", ["z14:inchiostro_seppia"]),
-}
+GEM = progetto("classes.twin_file")
+# sheet that takes its colours from a finished twin sheet: table taken from there without measuring again,
+# plus the classes of classi_nuove.json, already in the palette. What follows is only for a sheet that
+# measures its own colours
+if GEM:
+    G_ = E.leggi(R + "/" + GEM)
+    U.scrivi(
+        U.U + "classi.json",
+        dict(
+            nota="colori unificati della tavola gemella (vector/model/classi_gemella.json), scritti da pipeline/82c_classi.py",
+            mappa={},
+            unificate=G_["unificate"],
+        ),
+    )
+    M = U.applica(U.carica([]), [], toni=False)
+    o, _ = U.misura_classi(M)
+    for r in o:
+        print(r["unificata"], r["zona"], "colore", r["adesso"], "letto", r["letto"], "%.0f mm2" % r["mm2"])
+    sys.exit()
+UNI = progetto("classes.unified")  # unified class: (what it is, [zone:class])
 # single scale of the timbers: share between the paper (0) and the timber of the palette (1); the brightness
 # follows the reading, the hue is that of the timber
-LEGNI = dict(legno_chiaro=0.32, legno_medio=0.58)
+LEGNI = progetto("classes.wood_share")
 PASTELLI = (
     "cartiglio_azzurro",
     "rosetta_rosa",
@@ -158,7 +147,12 @@ print(
 )
 prima = dict(M["tavolozza"]["versioni"]["foglio"]["classi"])
 for n in PASTELLI:
-    L = [v for k, v_ in G.items() if k[2] == n and k[0] != "z01" for v in v_]
+    L = [
+        v
+        for k, v_ in G.items()
+        if k[2] == n and k[0] not in progetto("classes.zones_not_measured")
+        for v in v_
+    ]
     if not L:
         continue
     # the shared palette was already pigment (higher percentile, 73_zona_pilota.py): the more vivid of the two
@@ -208,7 +202,14 @@ def lch(c):
 
 
 for n, q in (("sezione", 0), ("parete_rosa", 50)):
-    p = np.concatenate([v for k, v_ in G.items() if k[2] == n and k[0] != "z01" for v in v_])
+    p = np.concatenate(
+        [
+            v
+            for k, v_ in G.items()
+            if k[2] == n and k[0] not in progetto("classes.zones_not_measured")
+            for v in v_
+        ]
+    )
     L_, _, h_ = lch(np.array(U.bgr(pigmento(p, CARTA, q))) * KV)
     C_ = lch(np.array(U.bgr(pigmento(p, CARTA, 90))) * KV)[1]
     fg = E.esa(

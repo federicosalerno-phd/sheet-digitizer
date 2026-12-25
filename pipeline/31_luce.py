@@ -51,7 +51,7 @@ def su(F, j0, i0, h, w):
     )
 
 
-def consenso(F):
+def consenso(F, N=N):
     C = np.ones((HB, WB, 3), np.float32)
     num = np.zeros((HB, WB), np.uint8)
     for y in range(0, HB, 110):
@@ -119,6 +119,31 @@ for n in N:
         if ok.sum() > 20
         else np.full((gh, gw, 3), 180, np.float32)
     )
+# photos that see little paper outside the drawing start from the consensus of the others: starting from a
+# grey they would shift the colour where they are the majority
+if progetto("light.seed_from_wide"):
+    qt = {}
+    for n in N:
+        s = S[n]
+        _, ok = celle(s["im"], s["v"], int(s["j0"]), int(s["i0"]), 65)
+        qt[n] = (ok & ~polb).sum() / max(ok.sum(), 1)
+    semi = [n for n in N if qt[n] > 0.3]
+    C, num = consenso(F, semi)
+    print(
+        "foto che danno il primo consenso: %d su %d; area senza: %.1f%%"
+        % (len(semi), len(N), 100 * (num == 0).mean()),
+        flush=True,
+    )
+    for n in N:
+        if n in semi:
+            continue
+        s = S[n]
+        j0, i0 = int(s["j0"]), int(s["i0"])
+        h, w = s["v"].shape
+        sl = np.s_[j0 : j0 + h, i0 : i0 + w]
+        c, ok = celle(s["im"] / np.maximum(C[sl], 0.05), s["v"] & (num[sl] > 0), j0, i0, 50)
+        if ok.sum() > 20:
+            F[n] = np.maximum(riempi(c, ok, (1.3, 2.6, 5, 10, 20, 40, 80)), 5)
 C, num = consenso(F)
 print("primo consenso %.0f s" % (time.time() - T0), flush=True)
 for giro in range(4):

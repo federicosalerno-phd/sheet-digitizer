@@ -3,8 +3,8 @@
 Usage: python -I pipeline/90_esporta.py [--versione NAME] [--salta-png]
        (NAME: any version of tavolozza.json except the main one, which is the default)
 Reads:  out/tavola_elementi.svg (or the chosen version), vector/model/tavola.json: read only
-Writes: out/finale/teatro_sociale_sezione[_VERSION].svg .pdf .dxf .png, LEGGIMI.txt; work/finale/controllo.jpg,
-        controllo.json
+Writes: out/finale/FILE_NAME[_VERSION].svg .pdf .dxf .png, LEGGIMI.txt; work/finale/controllo.jpg,
+        controllo.json (FILE_NAME: output.file_name of project.json)
 PDF: headless Chrome, then the page is brought to its exact size with PyMuPDF. PNG: the PDF rendered in strips with
 PyMuPDF. DXF: ASCII AC1015 written here.
 """
@@ -13,8 +13,11 @@ import sys, os, re, json, math, argparse, collections, importlib.util, subproces
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace("\\", "/")
-s = importlib.util.spec_from_file_location("elementi", R + "/pipeline/70_elementi.py")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tavola import R, METODO
+
+R = R.replace("\\", "/")
+s = importlib.util.spec_from_file_location("elementi", METODO + "/70_elementi.py")
 E = importlib.util.module_from_spec(s)
 s.loader.exec_module(E)
 np, cv2 = E.np, E.cv2
@@ -890,7 +893,7 @@ if __name__ == "__main__":
         """%s: SVG (originale vettoriale a colori), PDF (vettoriale, da stampare al 100%%), DXF (contorni per CAD, un layer per materiale, senza campiture), PNG (immagine a %d dpi).
 Scala: il disegno e' in scala %s (%g mm = 1 m) e i file sono al vero rispetto al foglio, %g x %g mm.
 Unita': millimetri; nel DXF l'origine e' l'angolo in basso a sinistra del foglio e y va verso l'alto. Le scritte sono tracciati, non serve nessun carattere.
-Versioni: senza suffisso = carta seppia leggera (la principale); _foglio = colori del foglio com'e' oggi; _carta_bianca = su carta bianca; _viva_1, _viva_2, _viva_3 = stessa carta della principale, colori via via piu' pieni, linee e scritte piu' scure.
+Versioni: senza suffisso = carta seppia leggera (la principale); _foglio = colori del foglio com'e' oggi; _carta_bianca = su carta bianca; _viva_1, _viva_2, _viva_3 = stessa carta della principale, colori via via piu' pieni, linee e scritte piu' scure; _seppia_scritte = la principale con le sole scritte piu' marcate.
 Data: %s. Ridisegno dalle fotografie della tavola; si rigenera con: python -I pipeline/90_esporta.py [--versione NOME]
 """
         % (

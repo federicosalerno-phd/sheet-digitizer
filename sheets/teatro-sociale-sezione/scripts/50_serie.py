@@ -10,7 +10,13 @@ channel shows it there, or if at least 60% of the other rows show it: in that ca
 
 import sys, os
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(
+    0,
+    os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+        "pipeline",
+    ),
+)
 from ricalco import *
 from scipy.signal import find_peaks
 

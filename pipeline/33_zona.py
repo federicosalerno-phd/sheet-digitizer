@@ -1,8 +1,7 @@
-"""Renders any area of the sheet with the same merge as the mosaic, at a higher resolution.
+"""Renders any area of the sheet with the same blending as the mosaic, for tracing.
 
-Usage: 33_zona.py X0 Y0 X1 Y1 PPMM OUTPUT [WORK]    mm of the paper frame, PPMM up to 20
-Writes: OUTPUT_colore.png, OUTPUT_inchiostro.png, OUTPUT.json (pixel -> mm: X = X0 + (column + 0.5)/PPMM)
-Needs 30, 31, 31b and 32 already run (WORK defaults to the work folder next to pipeline).
+Usage: 33_zona.py X0 Y0 X1 Y1 PPMM OUT [WORK]     mm in the system of the paper, PPMM up to 20
+Writes: OUT_colore.png, OUT_inchiostro.png, OUT.json (pixel -> mm: X = X0 + (column + 0.5)/PPMM). Needs 30, 31, 31b, 32 already run (WORK, by default the work folder of the sheet).
 """
 
 import sys, os
@@ -15,11 +14,7 @@ T0 = time.time()
 a = tuple(float(v) for v in sys.argv[1:5])
 ppm = float(sys.argv[5])
 us = sys.argv[6]
-wk = (
-    sys.argv[7]
-    if len(sys.argv) > 7
-    else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "work")
-)
+wk = sys.argv[7] if len(sys.argv) > 7 else "work"
 U = Fusione(wk)
 w, h = round((a[2] - a[0]) * ppm), round((a[3] - a[1]) * ppm)
 col, ink = np.zeros((h, w, 3), np.uint8), np.zeros((h, w), np.uint8)

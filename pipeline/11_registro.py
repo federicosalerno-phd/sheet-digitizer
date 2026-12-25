@@ -20,11 +20,12 @@ c2 = calib(bordi, k, progetto("camera.other_focal_px"))
 c["s"] = s
 c["s_incertezza"] = float(sys.argv[4])
 c["s_dietro_mm"] = c["D"] * (s - 1)
-c["con_f_6416"] = {q: c2[q] for q in ("C", "D", "inclinazione_gradi")}
+c["con_f_%.0f" % progetto("camera.other_focal_px")] = {q: c2[q] for q in ("C", "D", "inclinazione_gradi")}
 C = np.array(c["C"])
 S = np.array([[s, 0, C[0] * (1 - s)], [0, s, C[1] * (1 - s)], [0, 0, 1]])
 c["nota"] = (
-    "mm_carta = S * H * undist(px); undist: x_u = c + (x-c)(1 + k1 r^2 + k2 r^4 + k3 r^6), r = |x-c|/6153. H e' la foto base sul piano della cornice (s = 1)."
+    "mm_carta = S * H * undist(px); undist: x_u = c + (x-c)(1 + k1 r^2 + k2 r^4 + k3 r^6), r = |x-c|/%.0f. H e' la foto base sul piano della cornice (s = 1)."
+    % F0
 )
 json.dump(c, open(os.path.join(wk, "calib.json"), "w"), indent=1)
 Z = np.load(os.path.join(wk, "inlier.npz"))
@@ -49,7 +50,9 @@ for q in Z.files:
 u = np.linspace(0, 1, 11)[:-1, None]
 A = np.array([[0, 0], [W, 0], [W, H], [0, H]], float)
 bordo = np.vstack([A[j] + u * (A[(j + 1) % 4] - A[j]) for j in range(4)])
-classe = lambda v: "insieme" if v < 8 else "larga" if v < 14.5 else "media" if v < 30 else "primo piano"
+classe = lambda v: (
+    "insieme" if v * NORM < 8 else "larga" if v * NORM < 14.5 else "media" if v * NORM < 30 else "primo piano"
+)
 F = {}
 for n in fl:
     if n not in G["H"]:
@@ -87,7 +90,7 @@ json.dump(
         unita="mm sul piano della carta, origine angolo esterno alto-sinistra della cornice",
         lente=dict(
             abcd=G["lente_abcd"],
-            legge="k1 = a + b * px_mm(cornice)/58, k2 = c, k3 = d; il k gia pronto sta in ogni foto",
+            legge="k1 = a + b * px_mm(cornice)/%g, k2 = c, k3 = d; il k gia pronto sta in ogni foto" % RIF,
             centro=C0.tolist(),
             F0=F0,
             uso="mm = H * undist(px, k della foto); H_pura va usata direttamente sui px pieni, senza lente",
@@ -101,8 +104,15 @@ json.dump(
 L = [
     "# Registrazione globale, tappa 1",
     "",
-    "Foto registrate: %d su %d. Lente: k1 = %.4f %+.4f (px/mm)/58, k2 = %.4f, k3 = %.4f. s = %.5f."
-    % (sum(v["H"] is not None for v in F.values()), len(F), *G["lente_abcd"], s),
+    "Foto registrate: %d su %d. Lente: k1 = %.4f %+.4f (px/mm)/%g, k2 = %.4f, k3 = %.4f. s = %.5f."
+    % (
+        sum(v["H"] is not None for v in F.values()),
+        len(F),
+        *G["lente_abcd"][:2],
+        RIF,
+        *G["lente_abcd"][2:],
+        s,
+    ),
     "",
     "Residui in mm sulla carta, misurati sugli inlier di tutte le coppie dopo l'aggiustamento globale (gli inlier erano stati scelti con soglia 1 mm sull'omografia della singola coppia, quindi le code sono in parte tagliate).",
     "",
@@ -177,7 +187,7 @@ print(
                 "frecce_px",
                 "riproiezione_px",
                 "inclinazione_gradi",
-                "con_f_6416",
+                "con_f_%.0f" % progetto("camera.other_focal_px"),
             )
         }
     )

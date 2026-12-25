@@ -1,22 +1,20 @@
-"""Cut skeleton: closed polygons snapped to the construction lines.
+"""Cut skeleton: closed polygons attached to the construction lines.
 
-Usage: 81_scheletro.py ROOT [diario]
-Writes: vector/model/scheletro.json, vector/model/costruzione_aggiunte.json
+Usage: 81_scheletro.py [diario]
+Writes: vector/model/scheletro.json and vector/model/costruzione_aggiunte.json.
 
-The reading (PARTI, in letture_scheletro.py: it contains the drawing and is not included here) gives the
-sequence of the vertices by eye and the type of each side; the program finds the exact coordinates.
-  H, V    exact horizontal or vertical. With a name after the colon (V:muro) all the sides with the same name
-          share the same coordinate
-  O       oblique segment;  G  moulding curve: circular arc between the two vertices, its rise is searched
+The reading (PARTI) gives the round of the vertices by eye and the type of each side; the program finds the exact coordinates.
+  H, V    exact horizontal or vertical. With a name after the colon (V:muro) all sides with the same name share the same coordinate.
+  O       slanted segment;  G  moulding curve: circular arc between the two vertices, its rise is searched
   H=y     horizontal at a given height (tangent to a known arc)
   V=x     vertical at a given position;  F  segment between two vertices already fixed
-  L:id    oblique of linee_oblique.json, fixed line
-  denti   row of roof tiles: the stepped upper profile, constant step, is fitted by serie_denti
+  L:id    slanted line of linee_oblique.json, fixed
+  denti   row of roof tiles: the toothed upper profile, constant step, is fitted by serie_denti
   K:id    arc already in archi.json, centre and radius fixed
-For H and V: the sepia peak is measured across the side (within 0.8 mm), then the construction line that passes
-there is taken (within 0.3 mm); if there is none the measure holds and the line goes among the additions. The
-vertices are the intersections of the sides. The drawing puts the sepia line on the edge of the piece: the
-contour is the axis of that line.
+For H and V: the sepia peak across the side is measured (within 0.8 mm), then the construction line passing there is taken (within 0.3 mm);
+if there is none, the measure counts and the line goes among the additions. Vertices are the intersections of the sides.
+The drawing puts the sepia line on the edge of the piece: the outline is the axis of that line.
+
 """
 
 import sys, os, json, math
@@ -27,9 +25,17 @@ import numpy as np, cv2
 from scipy.ndimage import map_coordinates
 from scipy.optimize import minimize
 
-R = sys.argv[1]
-sys.path.insert(0, R + "/pipeline")
+sys.path.insert(
+    0,
+    os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+        "pipeline",
+    ),
+)
+from tavola import R, METODO
+
 cv2.setNumThreads(4)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from letture_scheletro import PARTI
 from forme import poligono
 

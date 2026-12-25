@@ -12,7 +12,13 @@ An arc: cx, cy, raggio, a1 < a2 in degrees (y axis down, from +x towards +y).
 
 import sys, os
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(
+    0,
+    os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+        "pipeline",
+    ),
+)
 from ricalco import *
 from scipy.interpolate import PchipInterpolator, CubicSpline
 from scipy.optimize import least_squares

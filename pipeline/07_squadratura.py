@@ -173,8 +173,9 @@ if __name__ == "__main__":
             pp = 1.5
             gx, gy = np.meshgrid(np.arange(-3, 1197, 1 / pp), np.arange(-3, 1036, 1 / pp))
             p = redist(app(np.linalg.inv(H), np.stack([gx, gy], -1)), k)
-            sm = cv2.resize(im, (W // 4, H_ := im.shape[0] // 4), interpolation=cv2.INTER_AREA)
-            q = (p - 1.5) / 4
+            rr = max(1, W // 2048)
+            sm = cv2.resize(im, (W // rr, im.shape[0] // rr), interpolation=cv2.INTER_AREA)
+            q = (p - (rr - 1) / 2) / rr
             r = cv2.remap(sm, q[..., 0].astype(np.float32), q[..., 1].astype(np.float32), cv2.INTER_LINEAR)
             P = lambda x, y: (int((x + 3) * pp), int((y + 3) * pp))
             cv2.rectangle(r, P(0, 0), P(*CORNICE), (255, 160, 0), 1)
