@@ -4,34 +4,25 @@ A method, with its scripts, for redrawing a hand drawing kept behind glass as a 
 
 **Examples:** two sheets of the same project for the Teatro Sociale in Valenza (province of Alessandria, Piedmont, Italy), drawn and coloured by hand at 1:50 in 1989-90.
 
-| Sheet | Folder | Photographs used |
-|---|---|---|
-| Longitudinal section | `sheets/teatro-sociale-sezione` | 50 |
-| Elevation on Corso Garibaldi | `sheets/teatro-sociale-prospetto` | 66 |
+![The method on the section, from the photographs to the vector drawing](docs/method.avif)
 
-The animation, the figures and the numbers of the method are those of the section. The elevation has its own part below.
+The animation was made on the longitudinal section, one of the two examples.
 
-![The method on the section, from the photographs to the vector drawing](sheets/teatro-sociale-sezione/docs/method.avif)
+## Pipeline
 
-## Method
-
-The photographs are merged into one measured image of the sheet.
-
-On that image the drawing is made again, element by element.
-
-### Pipeline
+The photographs are merged into one measured image of the sheet. On that image the drawing is made again, element by element.
 
 Four products, with the three phases between them and their scripts.
 
-![The pipeline: four products, three phases and their scripts](sheets/teatro-sociale-sezione/docs/pipeline.png)
+![The pipeline: four products, three phases and their scripts](docs/pipeline.png)
 
-The three crops show the same 110 mm square of the sheet.
+The crops come from the section. The last three show the same 110 mm square of the sheet.
 
 ### Steps
 
-The six steps, with the data of the section.
+The six steps, shown on the section. The table gives the numbers of both examples.
 
-![The six steps on the section, panels a to f](sheets/teatro-sociale-sezione/docs/steps.png)
+![The six steps on the section, panels a to f](docs/steps.png)
 
 | | Step | What it does | Section | Elevation |
 |---|---|---|---|---|
@@ -42,43 +33,39 @@ The six steps, with the data of the section.
 | e | Elements | Draws every part as a closed shape, a repeated ornament once | 1290 shapes, 137 prototypes placed 1123 times | 438 shapes, 156 prototypes placed 2520 times |
 | f | Union and export | Joins the zones and writes the files at true size | 16 zones, 1100 × 938 mm | 8 zones, 1100 × 938 mm |
 
-## Longitudinal section
+On step d the two sheets differ. The section has thousands of lines, extracted from the mosaic. The lines of the elevation are few, faded and symmetric: they are listed in `project.json`, read on the mosaic and fitted to a symmetric model.
 
-The original sheet, merged from the 50 photographs.
+## Examples
 
-![The original section as merged from the photographs, without the line of text below its border](sheets/teatro-sociale-sezione/docs/original.jpg)
+<table>
+<tr>
+<th width="50%">Longitudinal section</th>
+<th width="50%">Elevation on Corso Garibaldi</th>
+</tr>
+<tr>
+<td valign="top"><code>sheets/teatro-sociale-sezione</code><br>50 photographs<br>1290 shapes<br>137 prototypes, placed 1123 times<br>1100 × 938 mm at true size</td>
+<td valign="top"><code>sheets/teatro-sociale-prospetto</code><br>66 of 67 photographs<br>438 shapes<br>156 prototypes, placed 2520 times<br>1100 × 938 mm at true size</td>
+</tr>
+<tr><td colspan="2">The original sheet, merged from the photographs</td></tr>
+<tr>
+<td width="50%" valign="top"><img src="sheets/teatro-sociale-sezione/docs/original.jpg" width="400" alt="The original section as merged from the photographs, without the line of text below its border"></td>
+<td width="50%" valign="top"><img src="sheets/teatro-sociale-prospetto/docs/original.jpg" width="400" alt="The original elevation as merged from the photographs, without the line of text below its border"></td>
+</tr>
+<tr><td colspan="2">The same sheet redrawn as vectors</td></tr>
+<tr>
+<td width="50%" valign="top"><img src="sheets/teatro-sociale-sezione/docs/result.jpg" width="400" alt="The finished section, without the line of text below its border"></td>
+<td width="50%" valign="top"><img src="sheets/teatro-sociale-prospetto/docs/result.jpg" width="400" alt="The finished elevation, without the line of text below its border"></td>
+</tr>
+<tr><td colspan="2">Overlay: the original first, then a moving edge uncovers the redrawn sheet from left to right, and goes back</td></tr>
+<tr>
+<td width="50%" valign="top"><img src="sheets/teatro-sociale-sezione/docs/compare.avif" width="400" alt="The original section, uncovered from left to right by the redrawn sheet and back"></td>
+<td width="50%" valign="top"><img src="sheets/teatro-sociale-prospetto/docs/compare.avif" width="400" alt="The original elevation, uncovered from left to right by the redrawn sheet and back"></td>
+</tr>
+</table>
 
-The same sheet redrawn as vectors, 1100 × 938 mm at true size, 1290 shapes.
+The images of a sheet have the same crop and the same size. On the section the preview shows the colours slightly more saturated than the faded original.
 
-![The finished section, without the line of text below its border](sheets/teatro-sociale-sezione/docs/result.jpg)
-
-The two images have the same crop and the same size.
-
-Overlay of the two images: the original first, then a moving edge uncovers the redrawn sheet from left to right, and goes back.
-
-![The original section, uncovered from left to right by the redrawn sheet and back](sheets/teatro-sociale-sezione/docs/compare.avif)
-
-The preview shows the colours slightly more saturated than the faded original.
-
-## Elevation on Corso Garibaldi
-
-The same phases on the second sheet. The line phase differs: the lines are listed in `project.json`, read on the mosaic, then fitted to a symmetric model.
-
-![The pipeline on the elevation: four products, three phases and their scripts](sheets/teatro-sociale-prospetto/docs/pipeline.png)
-
-The original sheet, merged from 66 of the 67 photographs.
-
-![The original elevation as merged from the photographs, without the line of text below its border](sheets/teatro-sociale-prospetto/docs/original.jpg)
-
-The same sheet redrawn as vectors, 1100 × 938 mm at true size, 438 shapes.
-
-![The finished elevation, without the line of text below its border](sheets/teatro-sociale-prospetto/docs/result.jpg)
-
-Overlay of the two images, with the same movement as above.
-
-![The original elevation, uncovered from left to right by the redrawn sheet and back](sheets/teatro-sociale-prospetto/docs/compare.avif)
-
-Pens, paper and common colours are those of the section. Only the colours that the section does not have were measured on this sheet.
+Pens, paper and common colours of the elevation are those of the section. Only the colours that the section does not have were measured on the elevation.
 
 ## Using it on another drawing
 
@@ -99,12 +86,13 @@ One set of scripts, one folder per sheet. `--sheet NAME` picks the folder.
 ## Contents
 
 ```
+docs/                        the figures of the method
 pipeline/                    the scripts, numbered by phase; pipeline/README.md lists the commands
 sheets/NAME/project.json     the values of the sheet
 sheets/NAME/scripts/         programs for that sheet only
 sheets/NAME/vector/zones/    one example zone of the drawing
 sheets/NAME/out/zone/        the same zone, as written by the scripts
-sheets/NAME/docs/            the figures and a preview of the sheet
+sheets/NAME/docs/            the sheet: original, redrawn and overlay
 ```
 
 The example zones are three bays of the theatre boxes (section, `pilota_b`) and the ground floor (elevation, `z05`).
