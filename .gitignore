@@ -3,15 +3,17 @@ data/
 work/
 checks/
 
-# the complete drawing: vector files, merged mosaic, model
-out/*
-!out/zone/
-out/zone/*
-!out/zone/pilota_b.svg
-vector/assi.json
-vector/model/
-vector/zones/*
-!vector/zones/pilota_b.py
+# the complete drawings: vector files, merged mosaics, models
+sheets/*/out/*
+!sheets/*/out/zone/
+sheets/*/out/zone/*
+!sheets/teatro-sociale-sezione/out/zone/pilota_b.svg
+!sheets/teatro-sociale-prospetto/out/zone/z05.svg
+sheets/*/vector/assi.json
+sheets/*/vector/model/
+sheets/*/vector/zones/*
+!sheets/teatro-sociale-sezione/vector/zones/pilota_b.py
+!sheets/teatro-sociale-prospetto/vector/zones/z05.py
 
 # fonts
 *.ttf
