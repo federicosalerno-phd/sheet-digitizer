@@ -863,41 +863,6 @@
   },
   "figures": {
     "crop_px": [279, 255, 12727, 10782],
-    "version": "",
-    "scheme": {
-      "photo": "data/raw/IMG_20261224_220216.jpg",
-      "photo_crop_px": [1984, 830, 4072, 2919],
-      "square_mm": [362, 488, 110],
-      "products": [
-        ["Photographs", "66, through the glass"], ["Mosaic", "10 px/mm, {mosaic}"],
-        ["Construction lines", "{lines} lines and arcs"], ["Vector sheet", "1100 × 938 mm"]
-      ],
-      "phases": [
-        [
-          "Photo mosaicking", "Scripts 01-38",
-          [
-            ["Registration", "01-11", "Median residual 0.39 mm"],
-            ["Poses and relief", "20-25b", "Residual 0.58 to 0.13 mm"],
-            ["Merging", "30-38", "Per-pixel median of the views"]
-          ]
-        ],
-        [
-          "Line extraction", "Scripts 40-54",
-          [
-            ["Axes and border", "40-47", "Two exact rectangles"],
-            ["Declared lines", "53", "209 readings on the mosaic"],
-            ["Symmetric model", "54", "{hv} axis-aligned, {oblique} oblique, {arcs} arc"]
-          ]
-        ],
-        [
-          "Vector drawing", "Scripts 60-90",
-          [
-            ["Prototypes", "77", "{prototypes} prototypes, placed {placed} times"],
-            ["Elements by zone", "60-85", "{zones} zones, {shapes} shapes"],
-            ["Union and export", "82, 90", "SVG, PDF, DXF, PNG at 300 dpi"]
-          ]
-        ]
-      ]
-    }
+    "version": ""
   }
 }
