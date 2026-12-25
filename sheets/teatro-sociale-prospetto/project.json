@@ -1,0 +1,903 @@
+{
+  "photos": {
+    "base": "220637",
+    "file_pattern": "IMG_20261224_*.jpg",
+    "name_characters": [13, 19],
+    "close_ups": {"ranges": [["220257", "220545"]], "others": []},
+    "base_px_per_mm": 2.65,
+    "light_check": "220216"
+  },
+  "camera": {
+    "image_size_px": [4096, 3072],
+    "focal_px": 3076.5,
+    "other_focal_px": 3208.0,
+    "focal_start_kpx": 3.1,
+    "focal_range_kpx": [2.25, 4.5],
+    "reference_px_per_mm": 29.0,
+    "lens_start": [-0.1233, 0.3876, -0.3591]
+  },
+  "frame": {
+    "size_mm": [1194.0, 1033.0],
+    "corners_px": {"top_left": [576, -37], "top_right": [3817, -4], "bottom_right": [3602, 2729], "bottom_left": [629, 2615]},
+    "sides": {
+      "top": {"offset_px": [[0, 0], [1, 0]], "range": [0.02, 0.98]},
+      "right": {
+        "offset_px": [
+          [0, -5], [0.1, -6.5], [0.2, -8.5], [0.3, -10], [0.4, -12.5], [0.5, -13.5], [0.6, -13.5], [0.7, -11.5],
+          [0.8, -9], [0.9, -7], [0.95, -5], [1, -4]
+        ],
+        "range": [0.02, 0.94]
+      },
+      "bottom": {
+        "offset_px": [[0, -2], [0.1, -2.5], [0.25, -3], [0.4, -1], [0.5, 0], [0.6, -0.5], [0.75, -2], [0.9, -2], [1, 0]],
+        "range": [0.03, 0.97]
+      },
+      "left": {"offset_px": [[0, -2], [0.2, -2], [0.5, -1.5], [0.7, 0], [0.8, 0.5], [1, -0.5]], "range": [0.2, 0.98]}
+    },
+    "dark_side": "bottom",
+    "warped_side": "top",
+    "virtual_side": "top",
+    "search_px": 6,
+    "paper_depth_mm": 5.5,
+    "control_photos": {
+      "220637": ["left", "right", "bottom"],
+      "220630": ["left", "top", "right"],
+      "220642": ["top", "left"],
+      "220643": ["top", "right"],
+      "220646": ["bottom", "right"],
+      "2206461": ["bottom", "right"],
+      "220647": ["left", "bottom"],
+      "220216": ["left", "bottom"],
+      "220221": ["top", "left"],
+      "220223": ["top"],
+      "220228": ["top", "right"],
+      "220232": ["right"],
+      "220239": ["right", "bottom"]
+    }
+  },
+  "frame_edge": {
+    "photos": [
+      "220320", "220323", "220324", "220327", "220333", "220336", "220340", "220343", "220346", "220349", "220353",
+      "220355", "220358"
+    ],
+    "rows_px": [1180, 1490]
+  },
+  "bottom_text": {
+    "band_mm": [948.0, 977.0],
+    "wide_band_mm": [942.0, 981.0],
+    "line_y_mm": 955.0,
+    "text_below_line_mm": [6.5, 16.5],
+    "text_row_mm": 11.0,
+    "x_range_mm": [56, 1140],
+    "references": [["220216", 56, 790], ["220647", 56, 1080], ["220646", 110, 1140]],
+    "pose_from": "220333",
+    "start_pose": {"photo": "220320", "point_px": [1390, 725], "point_mm": [73.8, 955.3], "px_per_mm": 28.8, "degrees": 1.0},
+    "photos": [
+      "220320", "220323", "220324", "220327", "220333", "220336", "220340", "220343", "220346", "220349", "220353",
+      "220355", "220358"
+    ]
+  },
+  "sheet": {
+    "opening_mm": [55.0, 53.0, 1139.0, 979.0],
+    "paper_in_frame_mm": [[52.0, 1141.0], [53.0, 981.0]],
+    "mosaic_area_mm": [48.0, 50.0, 1145.0, 985.0],
+    "building_with_ground_mm": [
+      [288, 783], [334, 783], [334, 522], [545, 416], [752, 522], [752, 550], [790, 550], [846, 582], [846, 782],
+      [892, 785], [892, 874], [288, 874]
+    ],
+    "paper_bgr": [185.32, 204.9, 217.87],
+    "drawing_zones_mm": [
+      [
+        [288, 783], [334, 783], [334, 522], [545, 416], [752, 522], [752, 550], [790, 550], [846, 582], [846, 782],
+        [892, 785], [892, 874], [288, 874]
+      ],
+      [[155, 98], [452, 98], [452, 168], [155, 168]], [[48, 64], [1145, 64], [1145, 92], [48, 92]],
+      [[48, 942], [1145, 942], [1145, 985], [48, 985]], [[62, 64], [86, 64], [86, 985], [62, 985]],
+      [[1102, 64], [1128, 64], [1128, 400], [1102, 400]]
+    ]
+  },
+  "border": {
+    "sides": {
+      "top": {"axis_mm": [76.6, 80.6], "range_mm": [76, 1112]},
+      "bottom": {"axis_mm": [955.3, 954.0], "range_mm": [76, 880]},
+      "left": {"axis_mm": [74.4, 73.8], "range_mm": [78, 952]},
+      "right": {"axis_mm": [1114.7, 1113.2], "range_mm": [82, 480]}
+    },
+    "start_in_mosaic_mm": {"left": 73.5, "right": 1121.5, "top": 73.5, "bottom": 961.0},
+    "span_in_mosaic_mm": {"left": [110, 930], "right": [90, 380], "top": [110, 1090], "bottom": [90, 790]},
+    "thin_line_mm": 6.2,
+    "colour_sample_px": {"horizontal": [1000, 9000], "vertical": [1000, 8000]},
+    "thick_line_edges_mm": [["cs", 0, [0, 3.12]], ["ca", 1, [0, 3.04]], ["cd", 0, [1043.77, 1046.73]], ["cb", 1, [884.89, 887.96]]],
+    "thick_width_mm": 3.0,
+    "photo_search_mm": 6.0,
+    "photo_range_mm": {"horizontal": [70, 1120], "vertical": [72, 960]},
+    "ink_threshold": 9,
+    "width_mm": 3.05,
+    "width_tolerance_mm": 0.25,
+    "thin_line_width_mm": 0.49
+  },
+  "drawing": {
+    "origin_mm": [-27.0, -25.0],
+    "line_areas_mm": {"building": [255, 340, 800, 722]},
+    "building_in_mosaic_mm": [330, 500, 850, 790],
+    "size_mm": [1100, 938],
+    "building_area_mm": [255, 340, 800, 790],
+    "scale": "1:50",
+    "mm_per_metre": 20,
+    "cut_section": false
+  },
+  "classes": {
+    "new": {
+      "parete_gialla": {
+        "che_cosa": "Muri dei due piani alti e dell'ala",
+        "modo": "pigmento",
+        "percentile": 75,
+        "boxes": [
+          [304, 520, 45, 14], [383, 519, 46, 16], [450, 519, 46, 16], [518, 519, 45, 14], [600, 522, 42, 14],
+          [430, 606, 15, 10]
+        ]
+      },
+      "fascia_gialla": {
+        "che_cosa": "Fasce attorno alle porte del piano terra",
+        "modo": "pigmento",
+        "percentile": 75,
+        "boxes": [
+          [305, 630.8, 43, 3.5], [383, 630.8, 44, 3.5], [382, 645, 4, 50], [425, 652, 3.5, 44], [450, 631, 45, 3],
+          [518, 631, 42, 3.5]
+        ]
+      },
+      "bugnato_azzurro": {
+        "che_cosa": "Bugnato del piano terra",
+        "modo": "pigmento",
+        "percentile": 75,
+        "boxes": [
+          [284, 641, 17, 7], [284, 661, 17, 7], [353, 651, 24, 7], [353, 671, 24, 7], [432, 661, 14, 7],
+          [500, 671, 13, 7], [567, 661, 12, 7]
+        ]
+      },
+      "zoccolo_azzurro": {
+        "che_cosa": "Zoccolo e marcapiano",
+        "modo": "pigmento",
+        "percentile": 75,
+        "boxes": [[285, 700.5, 17, 4.5], [355, 700.5, 20, 4.5], [432, 700.5, 13, 4.5]]
+      },
+      "lesena_grigia": {
+        "che_cosa": "Fusti delle lesene, letta sulla lesena larga di sinistra lontano da macchie e ombre",
+        "modo": "pigmento",
+        "percentile": 75,
+        "boxes": [[290.5, 512, 8.5, 24], [290.5, 536, 8.5, 24], [290.5, 560, 8.5, 24]],
+        "verso_ab": [-0.3, -1.0]
+      },
+      "membratura_chiara": {
+        "che_cosa": "Architrave, cornici di porte e finestre, timpani",
+        "modo": "mediana",
+        "percentile": 75,
+        "boxes": [
+          [308, 636.5, 34, 2.5], [388, 636.5, 32, 2.5], [460, 636.5, 28, 2.5], [525, 636.5, 30, 2.5],
+          [309.5, 645, 3.5, 45]
+        ]
+      },
+      "ornato_azzurro": {
+        "che_cosa": "Girali del fregio e ornato del timpano",
+        "modo": "pigmento",
+        "percentile": 93,
+        "boxes": [
+          [401, 471, 4, 8], [410, 471, 5, 7], [455, 471, 5, 8], [462, 471, 5, 8], [476, 472, 4, 7], [494, 471, 6, 7],
+          [533, 470, 5, 7]
+        ],
+        "verso_ab": [-0.3, -1.0]
+      },
+      "parete_ombra": {
+        "che_cosa": "Ombra dei risalti sul giallo del parapetto",
+        "modo": "pigmento",
+        "percentile": 75,
+        "boxes": [[381, 605, 5, 12], [448, 605, 5, 12], [424, 606, 4, 10], [516, 605, 5, 12]]
+      },
+      "rosa_risalto": {
+        "che_cosa": "Lesena stretta destra e sporgenze lavate di rosa",
+        "modo": "pigmento",
+        "percentile": 75,
+        "boxes": [[586, 505, 4, 85]],
+        "tieni": false
+      },
+      "coppo_chiaro": {
+        "che_cosa": "Tegole comuni, rosa chiaro (la tinta di fondo del tetto)",
+        "modo": "mediana",
+        "boxes": [
+          [441, 384, 2.8, 3], [446, 388.5, 2.8, 3], [465.5, 384, 2.3, 3], [465.5, 388.5, 2.3, 3],
+          [348.8, 435.3, 2.6, 3], [343.8, 432, 2.4, 2.4]
+        ]
+      },
+      "coppo_rosa": {
+        "che_cosa": "Tegole comuni ripassate, rosa piu' pieno",
+        "modo": "mediana",
+        "boxes": [[586.5, 417.5, 3.5, 5], [680, 486.5, 7, 4], [575, 415, 3, 4]],
+        "tieni": false
+      },
+      "coppo_bruno": {
+        "che_cosa": "Tegole singole rosso-brune",
+        "modo": "mediana",
+        "boxes": [
+          [460.5, 382.8, 4, 3.5], [481, 372, 3.2, 3.2], [674.2, 494.5, 2.3, 3], [689, 502.3, 2.4, 2.8],
+          [679.2, 502.2, 2, 3.2], [354.3, 432.4, 1.5, 1.8], [339.5, 443.5, 2.3, 3]
+        ]
+      },
+      "coppo_grigio": {
+        "che_cosa": "Tegole singole grigie",
+        "modo": "mediana",
+        "boxes": [
+          [354.2, 435.5, 2.8, 3.2], [363.7, 435.5, 2.2, 2.6], [460.5, 379, 2.4, 2.6], [480.2, 379, 1.8, 3],
+          [679.2, 494.3, 2.4, 3.4], [698, 494.6, 2.4, 3], [689, 498.3, 2.4, 2.8]
+        ]
+      },
+      "membratura_ombra": {
+        "che_cosa": "Ombra sulle membrature chiare: cornicione, parapetto, mezza lesena destra, infissi",
+        "modo": "mediana",
+        "percentile": 75,
+        "boxes": [
+          [370, 463.45, 40, 0.6], [440, 463.45, 40, 0.6], [530, 463.45, 40, 0.6], [343.1, 606, 1.6, 10],
+          [421.4, 606, 1.6, 10], [488.5, 606, 1.6, 10], [381.3, 618.1, 5.6, 2], [448.4, 618.1, 5.6, 2],
+          [515.5, 618.1, 5.6, 2], [585.8, 506, 4.4, 6], [585.8, 560, 4.4, 6], [395, 495, 21, 0.5], [462, 495, 21, 0.5],
+          [395, 558.8, 21, 0.5], [462, 558.8, 21, 0.5]
+        ]
+      },
+      "coppo_canale": {"che_cosa": "Canali fra i coppi", "colore": "#c59e83"}
+    },
+    "new_groups": {
+      "boxes": [
+        [330, 430, 40, 20], [380, 410, 60, 18], [400, 392, 70, 18], [475, 375, 55, 30], [520, 395, 60, 25],
+        [585, 425, 40, 20], [667, 484, 40, 20]
+      ]
+    },
+    "new_paper": [[262, 560, 14, 60], [300, 360, 60, 30], [560, 350, 60, 30], [700, 430, 60, 30]],
+    "new_file": "vector/model/classi_nuove.json",
+    "twin_file": "vector/model/classi_gemella.json"
+  },
+  "pens": [
+    {"name": "sezione", "width_mm": 0.39, "colour": "#987e6e"},
+    {"name": "vista", "width_mm": 0.28, "colour": "#b39882"}, {"name": "fine", "width_mm": 0.27, "colour": "#c5b5a0"},
+    {"name": "legno", "width_mm": 0.27, "colour": "#9d836f"},
+    {"name": "grafite", "width_mm": 0.33, "colour": "#857d70"},
+    {"name": "matita", "width_mm": 0.43, "colour": "#6b6155"},
+    {"name": "matita_fine", "width_mm": 0.33, "colour": "#6b6155"},
+    {"name": "ornato", "width_mm": 0.16, "colour": "#86745b"},
+    {"name": "ombra", "width_mm": 0.16, "colour": "#857d70"}, {"name": "coppo", "width_mm": 0.33, "colour": "#947468"},
+    {"name": "ornato_fine", "width_mm": 0.1, "colour": "#86745b"}
+  ],
+  "greys": {"steps": [186, 176, 166, 156, 146, 136, 126, 116], "glass_by_level": true},
+  "lettering": {
+    "asterisk_mm": [1.75, 1.6, 0.2],
+    "border_to_x_mm": 712,
+    "twin_row": "vector/model/riga_gemella.json",
+    "twin_width_mm": 1046.73,
+    "colours": {"titolo": "#997a6d", "striscia": "#af9280"},
+    "level_marks_zone": "",
+    "body_mm": [13.8, 6.9],
+    "width_scale": 1.03,
+    "border_ends": "edge",
+    "sheet_program": null,
+    "rows_file": "data/scritte.json"
+  },
+  "zones": {
+    "names": ["z00", "z01", "z02", "z03", "z04", "z05", "z06", "z07"],
+    "boxes_mm": {
+      "z00": [-2, -2, 1049.2, 886.5],
+      "z01": [262, 346, 768, 514],
+      "z02": [262, 406, 684, 492],
+      "z03": [280, 486, 664, 621.5],
+      "z04": [299, 488, 646, 606],
+      "z05": [280, 619, 664, 708.5],
+      "z06": [660, 506, 764, 708.5],
+      "z07": [225, 698, 830, 792]
+    },
+    "construction_lines": false,
+    "pilot": ["pilota_a", "pilota_b"]
+  },
+  "checks": {
+    "seams": [
+      ["z01/z02", "h", 455, 268, 678], ["z02/z03 z04", "h", 487, 282, 664], ["z03/z04", "v", 302, 488, 606],
+      ["z03/z04", "v", 387, 488, 606], ["z03/z04", "v", 558, 488, 606], ["z03/z05", "h", 621, 282, 664],
+      ["z04/z03", "h", 605, 300, 646], ["z05/z07", "h", 707.9, 280, 760], ["z02 z03 z05/z06", "v", 663, 510, 708]
+    ],
+    "tiles_x_mm": [255, 437, 619, 800],
+    "tiles_y_mm": [340, 490, 640, 790],
+    "close_views_mm": [
+      [285, 425, 365, 473], [432, 346, 512, 394], [432, 420, 512, 468], [585, 440, 665, 488], [285, 470, 365, 518],
+      [360, 484, 440, 532], [432, 545, 512, 593], [290, 545, 370, 593], [365, 590, 445, 638], [285, 628, 365, 676],
+      [432, 660, 512, 708], [575, 640, 655, 688], [664, 478, 764, 538], [684, 545, 764, 593], [676, 628, 756, 676]
+    ],
+    "windows": [
+      {
+        "name": "titolo",
+        "x_mm": [150, 445],
+        "y_mm": [98, 166],
+        "rows_mm": [[111, 127], [134, 150]],
+        "window_mm": 25,
+        "search_mm": 10,
+        "photos": ["220257", "220258", "220300", "220302", "220303", "220304"],
+        "references": ["220221", "220223", "220228", "220637", "220630", "220642", "220643"],
+        "hook": true
+      },
+      {
+        "name": "riga in basso",
+        "x_mm": [56, 1138],
+        "y_mm": [944, 994],
+        "rows_mm": [[960, 976]],
+        "window_mm": 25,
+        "search_mm": 8,
+        "photos": [
+          "220320", "220323", "220324", "220327", "220333", "220336", "220340", "220343", "220346", "220349", "220353",
+          "220355", "220358"
+        ],
+        "references": ["220216", "220239", "220647", "220646", "2206461", "220637"],
+        "hook": true
+      },
+      {
+        "name": "lato sinistro, primo piano",
+        "x_mm": [345, 475],
+        "y_mm": [610, 720],
+        "rows_mm": [[625, 645], [645, 665], [665, 685], [685, 705]],
+        "window_mm": 20,
+        "search_mm": 5,
+        "references": ["220216", "220248", "220655", "220647", "220637"]
+      },
+      {
+        "name": "angolo alto sinistra",
+        "x_mm": [61, 101],
+        "x_start_mm": 68,
+        "y_mm": [63, 102],
+        "rows_mm": [[70, 95]],
+        "window_mm": 25,
+        "search_mm": 6,
+        "references": [
+          "220637", "220630", "220642", "220643", "220646", "2206461", "220647", "220655", "220248", "220216",
+          "220221", "220223", "220228", "220232", "220239"
+        ],
+        "photos": [
+          "220637", "220630", "220642", "220643", "220646", "2206461", "220647", "220655", "220248", "220216",
+          "220221", "220223", "220228", "220232", "220239"
+        ],
+        "all_pairs": true,
+        "hook": true
+      },
+      {
+        "name": "angolo alto destra",
+        "x_mm": [1089, 1129],
+        "x_start_mm": 1096,
+        "y_mm": [67, 106],
+        "rows_mm": [[74, 99]],
+        "window_mm": 25,
+        "search_mm": 6,
+        "references": [
+          "220637", "220630", "220642", "220643", "220646", "2206461", "220647", "220655", "220248", "220216",
+          "220221", "220223", "220228", "220232", "220239"
+        ],
+        "photos": [
+          "220637", "220630", "220642", "220643", "220646", "2206461", "220647", "220655", "220248", "220216",
+          "220221", "220223", "220228", "220232", "220239"
+        ],
+        "all_pairs": true,
+        "hook": true
+      },
+      {
+        "name": "angolo basso sinistra",
+        "x_mm": [60, 100],
+        "x_start_mm": 67,
+        "y_mm": [931, 970],
+        "rows_mm": [[938, 963]],
+        "window_mm": 25,
+        "search_mm": 6,
+        "references": [
+          "220637", "220630", "220642", "220643", "220646", "2206461", "220647", "220655", "220248", "220216",
+          "220221", "220223", "220228", "220232", "220239"
+        ],
+        "photos": [
+          "220637", "220630", "220642", "220643", "220646", "2206461", "220647", "220655", "220248", "220216",
+          "220221", "220223", "220228", "220232", "220239"
+        ],
+        "all_pairs": true,
+        "hook": true
+      }
+    ],
+    "overlays": [
+      ["Falda destra del tetto", "220412", "220416", 560, 455, 40],
+      ["Colmo, contro vista media", "220516", "220248", 526, 420, 40],
+      ["Finestra a sinistra", "220444", "220527", 388, 640, 40],
+      ["Finestra, contro vista media", "220527", "220655", 388, 640, 40],
+      ["Arco a destra", "220427", "220433", 745, 690, 40],
+      ["Arco, contro vista media", "220429", "220248", 765, 700, 40], ["Titolo", "220300", "220223", 250, 108, 40],
+      ["Titolo", "220302", "220221", 300, 112, 40], ["Riga in basso", "220349", "220216", 590, 945, 40],
+      ["Riga in basso", "220353", "220646", 650, 945, 40],
+      ["Squadratura, alto sinistra", "220642", "220221", 60, 62, 40],
+      ["Squadratura, basso sinistra", "220647", "220216", 60, 930, 40],
+      ["Squadratura, alto destra", "220643", "220228", 1090, 65, 40], ["Capitelli", "220448", "220500", 420, 560, 40],
+      ["Finestre al piano terra", "220439", "220436", 565, 715, 40]
+    ],
+    "sheet_zones": {
+      "size_mm": [85, 52],
+      "zones": [
+        ["Titolo", 165, 105], ["Tetto e timpano", 500, 415], ["Capitelli e finestre", 400, 550],
+        ["Arco a destra", 735, 690], ["Finestre al piano terra", 530, 705], ["Riga in basso", 590, 935]
+      ]
+    },
+    "ruled_lines": {
+      "cornicione, riga scura": ["o", 535.6, 537.2, 352, 650],
+      "architrave, filo alto": ["o", 554.0, 555.2, 356, 734],
+      "gronda, ala destra": ["o", 584.0, 584.4, 738, 832],
+      "sottogronda, ala destra": ["o", 588.6, 588.6, 738, 828],
+      "gronda, sinistra": ["o", 529.6, 529.6, 345, 420],
+      "finestra 1, cornice": ["o", 619.8, 620.0, 380, 420],
+      "finestra 5, cornice": ["o", 621.0, 621.2, 671, 710],
+      "lesena 1, sinistra": ["v", 362.6, 362.2, 580, 668],
+      "lesena 1, destra": ["v", 374.0, 374.0, 580, 668],
+      "colonna 1, sinistra": ["v", 440.0, 438.4, 580, 668],
+      "colonna 2, sinistra": ["v", 505.8, 505.0, 580, 668],
+      "colonna 3, sinistra": ["v", 573.0, 572.0, 580, 668],
+      "colonna 4, sinistra": ["v", 639.4, 638.6, 580, 668],
+      "spigolo sinistro": ["v", 356.0, 355.4, 585, 778],
+      "ala destra, lesena": ["v", 754.2, 754.0, 592, 690],
+      "ala destra, attacco": ["v", 736.4, 736.4, 592, 690]
+    },
+    "border_lines": {
+      "squadratura alto": ["o", 75.7, 77.7, 90, 1105],
+      "squadratura basso": ["o", 957.4, 958.0, 90, 620],
+      "squadratura sinistra": ["v", 74.4, 73.0, 90, 945],
+      "squadratura destra": ["v", 1118.7, 1118.5, 84, 325]
+    },
+    "reflections": [
+      ["Quadri riflessi, in alto a destra", [720, 90, 940, 200], [730, 95, 930, 195]],
+      ["Lampada riflessa, a destra del tetto", [790, 400, 1010, 510], [850, 405, 1005, 505]],
+      ["Porta riflessa, in alto a sinistra", [180, 190, 400, 300], [185, 195, 395, 295]]
+    ],
+    "sheet_width_px": 1800,
+    "mosaic_crops": [
+      ["Titolo, prima metà", 164, 108, 89, 46], ["Titolo, seconda metà", 345, 108, 89, 46],
+      ["Tetto, timpano e fregio", 500, 466, 89, 90], ["Fregio e cornicione, lato destro", 590, 490, 89, 66],
+      ["Capitelli e finestre, piano nobile", 437, 552, 89, 60],
+      ["Finestra al piano terra e bugnato", 440, 694, 89, 92], ["Arco dell'ala destra", 748, 694, 89, 92],
+      ["Terreno tratteggiato e linea di terra", 400, 770, 89, 60], ["Riga in basso, inizio", 70, 944, 89, 40],
+      ["Riga in basso, centro", 400, 944, 89, 40]
+    ],
+    "relief_sheet": {
+      "zones": [
+        ["Titolo", 345, 112], ["Capitelli e finestre", 437, 556], ["Tetto e timpano", 500, 470],
+        ["Riga in basso", 400, 944]
+      ]
+    },
+    "trace_crops": [
+      ["quadrante_basso_destra", 850, 650, 1120, 960], ["sotto_edificio", 290, 850, 900, 985],
+      ["sinistra_edificio", 82, 420, 345, 940]
+    ]
+  },
+  "output": {
+    "title": "Progetto di sistemazione del Teatro Sociale di Valenza, prospetto verso Corso Garibaldi",
+    "file_name": "teatro_sociale_prospetto",
+    "description": "Prospetto verso Corso Garibaldi in scala 1:50, ridisegnato per elementi dalle fotografie della tavola di tesi (Politecnico di Torino, Facoltà di Architettura, 1989-90). Unità: millimetri del foglio, 20 mm = 1 m. Le scritte sono tracciati: non serve nessun carattere installato.",
+    "short_title": "Teatro Sociale di Valenza, prospetto verso Corso Garibaldi"
+  },
+  "features": {"coarse_reduction": 2.5},
+  "growth": {"rigid_pose": true, "anchor_to_wide": true},
+  "global": {"shape_weight": 30},
+  "relief": {"max_pairs": 340},
+  "stains": {
+    "exclude_mm": [
+      [
+        [288, 783], [334, 783], [334, 522], [545, 416], [752, 522], [752, 550], [790, 550], [846, 582], [846, 592],
+        [738, 592], [738, 785], [892, 785], [892, 874], [288, 874]
+      ],
+      [[155, 98], [452, 98], [452, 168], [155, 168]], [[48, 50], [1145, 50], [1145, 88], [48, 88]],
+      [[48, 942], [1145, 942], [1145, 985], [48, 985]], [[48, 50], [86, 50], [86, 985], [48, 985]],
+      [[1104, 50], [1145, 50], [1145, 985], [1104, 985]],
+      [
+        [751.5, 735.0], [752.2, 728.2], [754.3, 721.8], [757.7, 715.9], [762.3, 710.8], [767.8, 706.9], [774.0, 704.1],
+        [780.6, 702.7], [787.4, 702.7], [794.0, 704.1], [800.2, 706.9], [805.7, 710.8], [810.3, 715.9], [813.7, 721.8],
+        [815.8, 728.2], [816.5, 735.0], [809.0, 735.0], [808.5, 729.8], [806.8, 724.8], [804.2, 720.3], [800.7, 716.4],
+        [796.5, 713.3], [791.7, 711.2], [786.6, 710.1], [781.4, 710.1], [776.3, 711.2], [771.5, 713.3], [767.3, 716.4],
+        [763.8, 720.3], [761.2, 724.8], [759.5, 729.8], [759.0, 735.0]
+      ],
+      [[752, 733], [762.5, 733], [762.5, 741], [752, 741]], [[803, 733], [815, 733], [815, 741], [803, 741]],
+      [[756.5, 738], [761, 738], [761, 786], [756.5, 786]], [[804.5, 738], [809, 738], [809, 786], [804.5, 786]],
+      [[762, 626], [806, 626], [806, 637], [762, 637]], [[769.5, 632], [775, 632], [775, 692], [769.5, 692]],
+      [[794, 632], [801, 632], [801, 692], [794, 692]], [[750.5, 592], [757, 592], [757, 692], [750.5, 692]],
+      [[738, 592], [741, 592], [741, 692], [738, 692]], [[738, 691], [834, 691], [834, 706], [738, 706]]
+    ]
+  },
+  "light": {"seed_from_wide": true},
+  "mosaic": {"glint_limit": 0.03, "view_glint": 0.05, "drop_shifted_views": true},
+  "axes": {"max_slope": 0.0075, "origin_shift_mm": [0.068, 0.238]},
+  "construction": {
+    "read": [
+      ["cornicione, filo alto 1", "o", 454.2, 270, 340, "bordo", 1.2],
+      ["cornicione, filo alto 2", "o", 454.2, 605, 668, "bordo", 1.2],
+      ["cornicione, filo basso 1", "o", 459.3, 278, 345, "bordo", 1.2],
+      ["cornicione, filo basso 2", "o", 459.3, 605, 665, "bordo", 1.2],
+      ["base del timpano", "o", 457.5, 395, 560, "bordo", 1.2],
+      ["riga scura del cornicione", "o", 460.9, 280, 580, "linea", 1.2],
+      ["seconda riga scura 1", "o", 464.6, 280, 350, "linea", 1.2],
+      ["seconda riga scura 2", "o", 464.6, 480, 580, "linea", 1.2],
+      ["fregio, filo alto 1", "o", 470.0, 284, 360, "linea", 1.2],
+      ["fregio, filo alto 2", "o", 470.0, 370, 560, "linea", 1.2],
+      ["fregio, filo alto 3", "o", 470.0, 590, 655, "linea", 1.2],
+      ["architrave, riga azzurra 1", "o", 479.8, 282, 350, "linea", 1.2],
+      ["architrave, riga azzurra 2", "o", 479.8, 370, 470, "linea", 1.2],
+      ["architrave, riga azzurra 3", "o", 479.8, 480, 575, "linea", 1.2],
+      ["architrave, riga azzurra 4", "o", 479.8, 605, 660, "linea", 1.2],
+      ["architrave, filo basso 1", "o", 486.8, 303, 350, "bordo", 1.2],
+      ["architrave, filo basso 2", "o", 486.8, 383, 430, "bordo", 1.2],
+      ["architrave, filo basso 3", "o", 486.8, 450, 495, "bordo", 1.2],
+      ["architrave, filo basso 4", "o", 486.8, 518, 562, "bordo", 1.2],
+      ["architrave, filo basso 5", "o", 486.8, 600, 645, "bordo", 1.2],
+      ["collarino 1", "o", 501.6, 290, 300, "linea", 1.5], ["collarino 2", "o", 501.6, 367, 378, "linea", 1.5],
+      ["collarino 3", "o", 501.6, 433, 444, "linea", 1.5], ["collarino 4", "o", 501.6, 501, 512, "linea", 1.5],
+      ["collarino 5", "o", 501.6, 568, 579, "linea", 1.5],
+      ["finestra alta, cornice, filo alto 1", "o", 490.9, 314, 340, "linea", 1.2],
+      ["finestra alta, cornice, filo alto 2", "o", 490.9, 392, 420, "linea", 1.2],
+      ["finestra alta, cornice, filo alto 3", "o", 490.9, 460, 486, "linea", 1.2],
+      ["finestra alta, cornice, filo alto 4", "o", 490.9, 527, 554, "linea", 1.2],
+      ["finestra alta, cornice, filo alto 5", "o", 490.9, 605, 631, "linea", 1.2],
+      ["finestra alta, cornice, filo basso 1", "o", 515.4, 314, 340, "linea", 1.2],
+      ["finestra alta, cornice, filo basso 2", "o", 515.4, 392, 420, "linea", 1.2],
+      ["finestra alta, cornice, filo basso 3", "o", 515.4, 460, 486, "linea", 1.2],
+      ["finestra alta, cornice, filo basso 4", "o", 515.4, 527, 554, "linea", 1.2],
+      ["finestra alta, cornice, filo basso 5", "o", 515.4, 605, 631, "linea", 1.2],
+      ["cimasa piana, riga alta 1", "o", 545.8, 306, 345, "linea", 1.2],
+      ["cimasa piana, riga alta 2", "o", 545.8, 600, 637, "linea", 1.2],
+      ["cimasa piana, riga bassa 1", "o", 547.9, 312, 340, "linea", 1.2],
+      ["cimasa piana, riga bassa 2", "o", 547.9, 605, 632, "linea", 1.2],
+      ["timpano della finestra, base 1", "o", 547.9, 386, 424, "linea", 1.6],
+      ["timpano della finestra, base 2", "o", 547.9, 452, 492, "linea", 1.6],
+      ["timpano della finestra, base 3", "o", 547.9, 520, 558, "linea", 1.6],
+      ["finestra, mostra, filo alto 1", "o", 553.9, 312, 340, "linea", 1.2],
+      ["finestra, mostra, filo alto 2", "o", 553.9, 391, 420, "linea", 1.2],
+      ["finestra, mostra, filo alto 3", "o", 553.9, 457, 486, "linea", 1.2],
+      ["finestra, mostra, filo alto 4", "o", 553.9, 525, 552, "linea", 1.2],
+      ["finestra, mostra, filo alto 5", "o", 553.9, 603, 632, "linea", 1.2],
+      ["davanzale, riga alta 1", "o", 602.7, 305, 345, "linea", 1.2],
+      ["davanzale, riga alta 2", "o", 602.7, 385, 425, "linea", 1.2],
+      ["davanzale, riga alta 3", "o", 602.7, 600, 650, "linea", 1.2],
+      ["davanzale, riga bassa 1", "o", 604.7, 305, 345, "linea", 1.2],
+      ["davanzale, riga bassa 2", "o", 604.7, 385, 425, "linea", 1.2],
+      ["davanzale, riga bassa 3", "o", 604.7, 600, 650, "linea", 1.2],
+      ["base delle colonne, filo basso 1", "o", 601.8, 367, 379, "linea", 1.6],
+      ["base delle colonne, filo basso 2", "o", 601.8, 434, 446, "linea", 1.6],
+      ["base delle colonne, filo basso 3", "o", 601.8, 500, 513, "linea", 1.6],
+      ["base delle colonne, filo basso 4", "o", 601.8, 566, 579, "linea", 1.6],
+      ["specchi del parapetto, filo basso 1", "o", 617.4, 286, 302, "bordo", 1.2],
+      ["specchi del parapetto, filo basso 2", "o", 617.4, 316, 338, "bordo", 1.2],
+      ["specchi del parapetto, filo basso 3", "o", 617.4, 434, 446, "bordo", 1.2],
+      ["specchi del parapetto, filo basso 4", "o", 617.4, 500, 513, "bordo", 1.2],
+      ["specchi del parapetto, filo basso 5", "o", 617.4, 608, 628, "bordo", 1.2],
+      ["marcapiano, filo alto 1", "o", 620.5, 285, 575, "bordo", 1.2],
+      ["marcapiano, filo alto 2", "o", 620.5, 600, 757, "bordo", 1.2],
+      ["marcapiano, filo basso 1", "o", 629.3, 284, 303, "linea", 1.2],
+      ["marcapiano, filo basso 2", "o", 629.3, 351, 378, "linea", 1.2],
+      ["marcapiano, filo basso 3", "o", 629.3, 500, 512, "linea", 1.2],
+      ["marcapiano, filo basso 4", "o", 629.3, 566, 580, "linea", 1.2],
+      ["marcapiano, filo basso 5", "o", 629.3, 645, 680, "linea", 1.2],
+      ["corso 1 1", "o", 639.4, 284, 302, "linea", 0.9], ["corso 1 2", "o", 639.4, 352, 378, "linea", 0.9],
+      ["corso 1 3", "o", 639.4, 431, 446, "linea", 0.9], ["corso 1 4", "o", 639.4, 499, 514, "linea", 0.9],
+      ["corso 1 5", "o", 639.4, 564, 580, "linea", 0.9], ["corso 2 1", "o", 649.3, 284, 302, "linea", 0.9],
+      ["corso 2 2", "o", 649.3, 352, 378, "linea", 0.9], ["corso 2 3", "o", 649.3, 431, 446, "linea", 0.9],
+      ["corso 2 4", "o", 649.3, 499, 514, "linea", 0.9], ["corso 2 5", "o", 649.3, 564, 580, "linea", 0.9],
+      ["corso 3 1", "o", 659.3, 284, 302, "linea", 0.9], ["corso 3 2", "o", 659.3, 352, 378, "linea", 0.9],
+      ["corso 3 3", "o", 659.3, 431, 446, "linea", 0.9], ["corso 3 4", "o", 659.3, 499, 514, "linea", 0.9],
+      ["corso 3 5", "o", 659.3, 564, 580, "linea", 0.9], ["corso 4 1", "o", 669.4, 284, 302, "linea", 0.9],
+      ["corso 4 2", "o", 669.4, 352, 378, "linea", 0.9], ["corso 4 3", "o", 669.4, 431, 446, "linea", 0.9],
+      ["corso 4 4", "o", 669.4, 499, 514, "linea", 0.9], ["corso 4 5", "o", 669.4, 564, 580, "linea", 0.9],
+      ["corso 5 1", "o", 679.4, 284, 302, "linea", 0.9], ["corso 5 2", "o", 679.4, 352, 378, "linea", 0.9],
+      ["corso 5 3", "o", 679.4, 431, 446, "linea", 0.9], ["corso 5 4", "o", 679.4, 499, 514, "linea", 0.9],
+      ["corso 5 5", "o", 679.4, 564, 580, "linea", 0.9], ["corso 6 1", "o", 689.5, 284, 302, "linea", 0.9],
+      ["corso 6 2", "o", 689.5, 352, 378, "linea", 0.9], ["corso 6 3", "o", 689.5, 431, 446, "linea", 0.9],
+      ["corso 6 4", "o", 689.5, 499, 514, "linea", 0.9], ["corso 6 5", "o", 689.5, 564, 580, "linea", 0.9],
+      ["corso 7 1", "o", 699.5, 284, 302, "linea", 0.9], ["corso 7 2", "o", 699.5, 352, 378, "linea", 0.9],
+      ["corso 7 3", "o", 699.5, 431, 446, "linea", 0.9], ["corso 7 4", "o", 699.5, 499, 514, "linea", 0.9],
+      ["corso 7 5", "o", 699.5, 564, 580, "linea", 0.9],
+      ["porta, mostra, filo alto 1", "o", 635.3, 308, 344, "bordo", 1.2],
+      ["porta, mostra, filo alto 2", "o", 635.3, 386, 423, "bordo", 1.2],
+      ["porta, mostra, filo alto 3", "o", 635.3, 458, 490, "bordo", 1.2],
+      ["porta, mostra, filo alto 4", "o", 635.3, 522, 558, "bordo", 1.2],
+      ["porta, mostra, filo alto 5", "o", 635.3, 600, 636, "bordo", 1.2],
+      ["porta, battuta, filo alto 1", "o", 639.9, 312, 342, "linea", 1.2],
+      ["porta, battuta, filo alto 2", "o", 639.9, 392, 418, "linea", 1.2],
+      ["porta, battuta, filo alto 3", "o", 639.9, 458, 488, "linea", 1.2],
+      ["porta, battuta, filo alto 4", "o", 639.9, 526, 554, "linea", 1.2],
+      ["porta, battuta, filo alto 5", "o", 639.9, 604, 632, "linea", 1.2],
+      ["porta, orecchie, filo basso 1", "o", 649.2, 305, 309, "linea", 1.2],
+      ["porta, orecchie, filo basso 2", "o", 649.2, 345, 348, "linea", 1.2],
+      ["terreno 1", "o", 707.0, 262, 440, "bordo", 2], ["terreno 2", "o", 707.0, 460, 600, "bordo", 2],
+      ["terreno 3", "o", 707.0, 610, 750, "bordo", 2], ["ala, gronda, riga scura", "o", 508.8, 665, 762, "linea", 1.2],
+      ["ala, sottogronda", "o", 512.9, 665, 757, "linea", 1.2], ["ala, colmo", "o", 479.8, 665, 712, "bordo", 1.0],
+      ["ala, finestra, cimasa alta", "o", 555.7, 695, 727, "linea", 1.2],
+      ["ala, finestra, cimasa bassa", "o", 557.7, 697, 728, "linea", 1.2],
+      ["ala, finestra, riga azzurra", "o", 563.8, 701, 722, "linea", 1.2],
+      ["ala, finestra, filo basso", "o", 603.6, 698, 727, "linea", 1.2],
+      ["ala, imposta alta 1", "o", 659.3, 683, 687, "linea", 1.2],
+      ["ala, imposta alta 2", "o", 659.3, 735, 739, "linea", 1.2],
+      ["muro, filo sinistro", "v", 282.0, 475, 615, "bordo", 1.2],
+      ["muro, filo destro", "v", 663.7, 520, 600, "linea", 1.8],
+      ["bugnato, filo sinistro", "v", 282.0, 632, 705, "bordo", 1.2],
+      ["ala, filo destro", "v", 757.5, 520, 615, "bordo", 1.2],
+      ["ala, bugnato, filo destro", "v", 757.5, 630, 705, "bordo", 1.2],
+      ["lesena larga sinistra, filo sinistro", "v", 289.0, 506, 594, "bordo", 1.2],
+      ["lesena larga sinistra, filo destro", "v", 300.6, 506, 594, "bordo", 1.2],
+      ["lesena larga destra, filo sinistro", "v", 646.4, 506, 594, "bordo", 1.2],
+      ["lesena larga destra, filo destro", "v", 657.7, 506, 594, "bordo", 1.2],
+      ["lesena stretta sinistra, filo sinistro", "v", 353.7, 506, 594, "bordo", 1.2],
+      ["lesena stretta sinistra, filo destro", "v", 359.2, 506, 594, "bordo", 1.2],
+      ["lesena stretta destra, filo sinistro", "v", 585.0, 505, 594, "bordo", 1.2],
+      ["lesena stretta destra, filo destro", "v", 590.7, 505, 594, "bordo", 1.2],
+      ["colonna 1, filo sinistro", "v", 365.8, 504, 594, "bordo", 1.2],
+      ["colonna 1, filo destro", "v", 379.7, 504, 594, "bordo", 0.9],
+      ["colonna 2, filo sinistro", "v", 432.5, 504, 594, "bordo", 1.2],
+      ["colonna 2, filo destro", "v", 446.2, 504, 594, "bordo", 0.9],
+      ["colonna 3, filo sinistro", "v", 500.2, 504, 594, "bordo", 1.2],
+      ["colonna 3, filo destro", "v", 513.4, 504, 594, "bordo", 0.9],
+      ["colonna 4, filo sinistro", "v", 566.4, 504, 594, "bordo", 1.2],
+      ["colonna 4, filo destro", "v", 580.2, 504, 594, "bordo", 0.9],
+      ["finestra alta 1, cornice, filo sinistro", "v", 312.4, 493, 513, "linea", 1.0],
+      ["finestra alta 1, cornice, filo destro", "v", 341.5, 493, 513, "linea", 1.0],
+      ["finestra alta 2, cornice, filo sinistro", "v", 390.6, 493, 513, "linea", 1.0],
+      ["finestra alta 2, cornice, filo destro", "v", 420.8, 493, 513, "linea", 1.0],
+      ["finestra alta 3, cornice, filo sinistro", "v", 458, 493, 513, "linea", 1.0],
+      ["finestra alta 3, cornice, filo destro", "v", 487, 493, 513, "linea", 1.0],
+      ["finestra alta 4, cornice, filo sinistro", "v", 525.0, 493, 513, "linea", 1.0],
+      ["finestra alta 4, cornice, filo destro", "v", 554.6, 493, 513, "linea", 1.0],
+      ["finestra alta 5, cornice, filo sinistro", "v", 603.0, 493, 513, "linea", 1.0],
+      ["finestra alta 5, cornice, filo destro", "v", 632.3, 493, 513, "linea", 1.0],
+      ["finestra 1, mostra, filo sinistro", "v", 311.6, 556, 600, "linea", 1.2],
+      ["finestra 1, mostra, filo destro", "v", 341.5, 556, 600, "linea", 1.2],
+      ["finestra 2, mostra, filo sinistro", "v", 390.5, 556, 600, "linea", 1.2],
+      ["finestra 2, mostra, filo destro", "v", 420, 556, 600, "linea", 1.2],
+      ["finestra 3, mostra, filo sinistro", "v", 457.4, 556, 600, "linea", 1.2],
+      ["finestra 3, mostra, filo destro", "v", 486.8, 556, 600, "linea", 1.2],
+      ["finestra 4, mostra, filo sinistro", "v", 524.5, 556, 600, "linea", 1.2],
+      ["finestra 4, mostra, filo destro", "v", 554, 556, 600, "linea", 1.2],
+      ["finestra 5, mostra, filo sinistro", "v", 603.5, 556, 600, "linea", 1.2],
+      ["finestra 5, mostra, filo destro", "v", 632.5, 556, 600, "linea", 1.2],
+      ["porta 1, fascia gialla, filo sinistro", "v", 302.5, 632, 697, "bordo", 1.2],
+      ["porta 1, fascia gialla, filo destro", "v", 350, 632, 697, "bordo", 1.2],
+      ["porta 2, fascia gialla, filo sinistro", "v", 380.5, 632, 697, "bordo", 1.2],
+      ["porta 2, fascia gialla, filo destro", "v", 429.6, 632, 697, "bordo", 1.2],
+      ["porta 3, fascia gialla, filo sinistro", "v", 447.5, 632, 697, "bordo", 1.2],
+      ["porta 3, fascia gialla, filo destro", "v", 496.8, 632, 697, "bordo", 1.2],
+      ["porta 4, fascia gialla, filo sinistro", "v", 515.3, 632, 697, "bordo", 1.2],
+      ["porta 4, fascia gialla, filo destro", "v", 562.5, 632, 697, "bordo", 1.2],
+      ["porta 5, fascia gialla, filo sinistro", "v", 593.3, 632, 697, "bordo", 1.2],
+      ["porta 5, fascia gialla, filo destro", "v", 642.3, 632, 697, "bordo", 1.2],
+      ["porta 1, mostra, filo sinistro", "v", 309.8, 652, 698, "bordo", 1.2],
+      ["porta 1, mostra, filo destro", "v", 343.0, 652, 698, "bordo", 1.2],
+      ["porta 2, mostra, filo sinistro", "v", 388.3, 652, 698, "bordo", 1.2],
+      ["porta 2, mostra, filo destro", "v", 422.5, 652, 698, "bordo", 1.2],
+      ["porta 4, mostra, filo sinistro", "v", 523, 652, 698, "bordo", 1.2],
+      ["porta 4, mostra, filo destro", "v", 556.6, 652, 698, "bordo", 1.2],
+      ["porta 5, mostra, filo sinistro", "v", 601.5, 652, 698, "bordo", 1.2],
+      ["porta 5, mostra, filo destro", "v", 637, 652, 698, "bordo", 1.2],
+      ["ala, arco, pilastro sinistro", "v", 680.7, 632, 698, "bordo", 1.2],
+      ["ala, arco, pilastro destro", "v", 740.8, 632, 698, "bordo", 1.2],
+      ["ala, arco, stipite sinistro", "v", 687.3, 664, 698, "linea", 1.2],
+      ["ala, arco, stipite destro", "v", 734.8, 664, 698, "linea", 1.2],
+      ["ala, finestra, luce, filo sinistro", "v", 699.8, 566, 600, "linea", 1.2],
+      ["ala, finestra, luce, filo destro", "v", 723.3, 566, 600, "bordo", 1.2]
+    ],
+    "read_oblique": [
+      ["tetto, falda sinistra, filo alto", [290, 448], [466, 354.5], "bordo", 2.5],
+      ["tetto, falda destra, filo alto", [482, 356], [652, 447.5], "bordo", 2.5],
+      ["timpano, sinistra, filo alto", [357, 451], [465, 415], "bordo", 1.6, "rosso"],
+      ["timpano, destra, filo alto", [480, 415], [588, 451], "bordo", 2],
+      ["timpano, sinistra, seconda riga scura", [372, 455], [465, 424], "linea", 2],
+      ["timpano, destra, riga scura", [480, 423.5], [572, 455.5], "linea", 2],
+      ["timpano, sinistra, campo giallo", [402, 456], [465, 432.5], "bordo", 2, "giallo"],
+      ["timpano, destra, campo giallo", [480, 432.5], [552, 456], "bordo", 2, "giallo"],
+      ["ala, falda, filo alto", [714, 481], [757, 505], "bordo", 2.5],
+      ["timpano finestra 2, sinistra", [388, 545.5], [404, 538.6], "linea", 1.5],
+      ["timpano finestra 3, sinistra", [455, 545.5], [470.5, 538.6], "linea", 1.5],
+      ["timpano finestra 4, sinistra", [521, 546], [537, 539], "linea", 1.5],
+      ["timpano finestra 2, destra", [406, 538.5], [423, 545.5], "linea", 1.5],
+      ["timpano finestra 3, destra", [474, 538.6], [490, 545.5], "linea", 1.5],
+      ["timpano finestra 4, destra", [540, 538.6], [557, 545.5], "linea", 1.5]
+    ],
+    "read_arcs": [["ala, arco, riga esterna", 711.5, 659.5, 29.0, 12, 176, "linea", 1.8]],
+    "model": {
+      "pairs": [
+        ["muro", "muro, filo sinistro", "muro, filo destro"],
+        ["lesena larga esterno", "lesena larga sinistra, filo sinistro", "lesena larga destra, filo destro"],
+        ["lesena larga interno", "lesena larga sinistra, filo destro", "lesena larga destra, filo sinistro"],
+        ["lesena stretta esterno", "lesena stretta sinistra, filo sinistro", "lesena stretta destra, filo destro"],
+        ["lesena stretta interno", "lesena stretta sinistra, filo destro", "lesena stretta destra, filo sinistro"],
+        ["porte 1-5 esterno", "porta 1, fascia gialla, filo sinistro", "porta 5, fascia gialla, filo destro"],
+        ["porte 1-5 interno", "porta 1, fascia gialla, filo destro", "porta 5, fascia gialla, filo sinistro"],
+        ["porte 2-4 esterno", "porta 2, fascia gialla, filo sinistro", "porta 4, fascia gialla, filo destro"],
+        ["porte 2-4 interno", "porta 2, fascia gialla, filo destro", "porta 4, fascia gialla, filo sinistro"],
+        ["porta 3", "porta 3, fascia gialla, filo sinistro", "porta 3, fascia gialla, filo destro"],
+        ["finestre alte 1-5", "finestra alta 1, cornice, filo sinistro", "finestra alta 5, cornice, filo destro"],
+        ["finestre alte 2-4", "finestra alta 2, cornice, filo sinistro", "finestra alta 4, cornice, filo destro"],
+        ["finestra alta 3", "finestra alta 3, cornice, filo sinistro", "finestra alta 3, cornice, filo destro"],
+        ["finestre 2-4", "finestra 2, mostra, filo sinistro", "finestra 4, mostra, filo destro"],
+        ["finestra 3", "finestra 3, mostra, filo sinistro", "finestra 3, mostra, filo destro"],
+        ["finestre 1-5", "finestra 1, mostra, filo sinistro", "finestra 5, mostra, filo destro"],
+        ["colonne 1-4 esterno", "colonna 1, filo sinistro", "colonna 4, filo destro"],
+        ["colonne 2-3 esterno", "colonna 2, filo sinistro", "colonna 3, filo destro"],
+        ["colonne 1-4 interno", "colonna 1, filo destro", "colonna 4, filo sinistro"],
+        ["colonne 2-3 interno", "colonna 2, filo destro", "colonna 3, filo sinistro"]
+      ],
+      "single": [
+        ["ala, muro, filo destro", ["ala, filo destro", "ala, bugnato, filo destro"], 515, 707],
+        ["ala, finestra, luce, sinistra", ["ala, finestra, luce, filo sinistro"], 563, 603],
+        ["ala, finestra, luce, destra", ["ala, finestra, luce, filo destro"], 563, 603],
+        ["ala, pilastro sinistro", ["ala, arco, pilastro sinistro"], 630, 707],
+        ["ala, pilastro destro", ["ala, arco, pilastro destro"], 630, 707],
+        ["ala, stipite sinistro", ["ala, arco, stipite sinistro"], 660, 707],
+        ["ala, stipite destro", ["ala, arco, stipite destro"], 660, 707]
+      ],
+      "axes": [
+        [
+          "modulo della facciata (colonne e campate centrali)",
+          [
+            ["colonna 1, asse", -1.5, ["colonna 1, filo sinistro", "colonna 1, filo destro"]],
+            ["colonna 2, asse", -0.5, ["colonna 2, filo sinistro", "colonna 2, filo destro"]],
+            ["colonna 3, asse", 0.5, ["colonna 3, filo sinistro", "colonna 3, filo destro"]],
+            ["colonna 4, asse", 1.5, ["colonna 4, filo sinistro", "colonna 4, filo destro"]],
+            [
+              "campata 2, asse", -1,
+              [
+                "finestra alta 2, cornice, filo sinistro", "finestra alta 2, cornice, filo destro",
+                "finestra 2, mostra, filo sinistro", "finestra 2, mostra, filo destro",
+                "porta 2, fascia gialla, filo sinistro", "porta 2, fascia gialla, filo destro"
+              ]
+            ],
+            [
+              "campata 3, asse", 0,
+              [
+                "finestra alta 3, cornice, filo sinistro", "finestra alta 3, cornice, filo destro",
+                "finestra 3, mostra, filo sinistro", "finestra 3, mostra, filo destro",
+                "porta 3, fascia gialla, filo sinistro", "porta 3, fascia gialla, filo destro"
+              ]
+            ],
+            [
+              "campata 4, asse", 1,
+              [
+                "finestra alta 4, cornice, filo sinistro", "finestra alta 4, cornice, filo destro",
+                "finestra 4, mostra, filo sinistro", "finestra 4, mostra, filo destro",
+                "porta 4, fascia gialla, filo sinistro", "porta 4, fascia gialla, filo destro"
+              ]
+            ]
+          ],
+          488, 707
+        ]
+      ],
+      "mirror_axes": [
+        [
+          "campata esterna, asse,",
+          [
+            "finestra alta 1, cornice, filo sinistro", "finestra alta 1, cornice, filo destro",
+            "finestra 1, mostra, filo sinistro", "finestra 1, mostra, filo destro",
+            "porta 1, fascia gialla, filo sinistro", "porta 1, fascia gialla, filo destro"
+          ],
+          [
+            "finestra alta 5, cornice, filo sinistro", "finestra alta 5, cornice, filo destro",
+            "finestra 5, mostra, filo sinistro", "finestra 5, mostra, filo destro",
+            "porta 5, fascia gialla, filo sinistro", "porta 5, fascia gialla, filo destro"
+          ],
+          488, 707
+        ],
+        [
+          "lesena larga, asse,", ["lesena larga sinistra, filo sinistro", "lesena larga sinistra, filo destro"],
+          ["lesena larga destra, filo sinistro", "lesena larga destra, filo destro"], 488, 603
+        ],
+        [
+          "lesena stretta, asse,", ["lesena stretta sinistra, filo sinistro", "lesena stretta sinistra, filo destro"],
+          ["lesena stretta destra, filo sinistro", "lesena stretta destra, filo destro"], 488, 603
+        ]
+      ],
+      "wing_axis": {
+        "name": "ala, asse",
+        "y": [516, 707],
+        "pairs": [
+          ["ala, arco, pilastro sinistro", "ala, arco, pilastro destro"],
+          ["ala, arco, stipite sinistro", "ala, arco, stipite destro"], ["ala, arco, riga esterna", null],
+          ["ala, finestra, luce, filo sinistro", "ala, finestra, luce, filo destro"]
+        ]
+      },
+      "levels": [
+        ["cornicione, filo alto (gronda)", ["cornicione, filo alto"], 267, 678],
+        ["cornicione, filo basso", ["cornicione, filo basso"], 275, 670],
+        ["timpano, base", ["base del timpano"], 354, 591],
+        ["cornicione, prima riga scura", ["riga scura del cornicione"], 276, 669],
+        ["cornicione, seconda riga scura", ["seconda riga scura"], 279, 666],
+        ["fregio, filo alto", ["fregio, filo alto"], 282, 664],
+        ["architrave, filo alto", ["architrave, riga azzurra"], 280, 665],
+        ["architrave, filo basso", ["architrave, filo basso"], 282, 664],
+        ["capitelli, filo basso (collarino)", ["collarino"], 282, 664],
+        ["finestre alte, cornice, filo alto", ["finestra alta, cornice, filo alto"], 282, 664],
+        ["finestre alte, cornice, filo basso", ["finestra alta, cornice, filo basso"], 282, 664],
+        ["cimase, riga alta", ["cimasa piana, riga alta"], 282, 664],
+        ["cimase, riga bassa", ["cimasa piana, riga bassa"], 282, 664],
+        ["finestre, mostra, filo alto", ["finestra, mostra, filo alto"], 282, 664],
+        ["basi, filo basso", ["base delle colonne, filo basso 3", "base delle colonne, filo basso 4"], 282, 664],
+        ["davanzale, riga alta", ["davanzale, riga alta"], 282, 664],
+        ["davanzale, riga bassa", ["davanzale, riga bassa"], 282, 664],
+        ["parapetto, specchi, filo basso", ["specchi del parapetto, filo basso"], 282, 664],
+        ["marcapiano, filo alto", ["marcapiano, filo alto"], 280, 760],
+        ["porte, mostra, filo alto", ["porta, mostra, filo alto"], 282, 664],
+        ["porte, battuta, filo alto", ["porta, battuta, filo alto"], 282, 664], ["terreno", ["terreno"], 255, 800],
+        ["ala, gronda, riga scura", ["ala, gronda, riga scura"], 664, 766],
+        ["ala, sottogronda", ["ala, sottogronda"], 664, 759], ["ala, colmo", ["ala, colmo"], 664, 712],
+        ["ala, finestra, cimasa alta", ["ala, finestra, cimasa alta"], 694, 729],
+        ["ala, finestra, cimasa bassa", ["ala, finestra, cimasa bassa"], 696, 727],
+        ["ala, finestra, luce, filo alto", ["ala, finestra, riga azzurra"], 699, 724],
+        ["ala, finestra, luce, filo basso", ["ala, finestra, filo basso"], 696, 727],
+        ["ala, arco, imposta", ["ala, imposta alta"], 682, 741]
+      ],
+      "courses": [
+        [
+          "corsi del bugnato",
+          [
+            "marcapiano, filo basso (corso 0)", "corso 1", "corso 2 (orecchie delle porte)", "corso 3", "corso 4",
+            "corso 5", "corso 6", "corso 7 (zoccolo, filo alto)"
+          ],
+          ["marcapiano, filo basso", "corso 1", "corso 2", "corso 3", "corso 4", "corso 5", "corso 6", "corso 7"], 282,
+          758
+        ]
+      ],
+      "gables": [
+        [
+          "tetto", "tetto, falda sinistra, filo alto", "tetto, falda destra, filo alto", 0,
+          "cornicione, filo alto (gronda)"
+        ],
+        [
+          "timpano, filo alto", "timpano, sinistra, filo alto", "timpano, destra, filo alto", 0,
+          "cornicione, filo alto (gronda)"
+        ],
+        [
+          "timpano, seconda riga scura", "timpano, sinistra, seconda riga scura", "timpano, destra, riga scura", 0,
+          "timpano, base", "timpano, filo alto"
+        ],
+        [
+          "timpano, campo giallo", "timpano, sinistra, campo giallo", "timpano, destra, campo giallo", 0,
+          "timpano, base", "timpano, filo alto"
+        ]
+      ],
+      "slopes": [["ala, falda", "ala, falda, filo alto", "ala, colmo", "ala, gronda, riga scura"]],
+      "arcs": [["ala, arco, filo esterno", "ala, arco, riga esterna", "ala, asse"]]
+    }
+  },
+  "figures": {
+    "crop_px": [279, 255, 12727, 10782],
+    "version": "",
+    "scheme": {
+      "photo": "data/raw/IMG_20261224_220216.jpg",
+      "photo_crop_px": [1984, 830, 4072, 2919],
+      "square_mm": [362, 488, 110],
+      "products": [
+        ["Photographs", "66, through the glass"], ["Mosaic", "10 px/mm, {mosaic}"],
+        ["Construction lines", "{lines} lines and arcs"], ["Vector sheet", "1100 × 938 mm"]
+      ],
+      "phases": [
+        [
+          "Photo mosaicking", "Scripts 01-38",
+          [
+            ["Registration", "01-11", "Median residual 0.39 mm"],
+            ["Poses and relief", "20-25b", "Residual 0.58 to 0.13 mm"],
+            ["Merging", "30-38", "Per-pixel median of the views"]
+          ]
+        ],
+        [
+          "Line extraction", "Scripts 40-54",
+          [
+            ["Axes and border", "40-47", "Two exact rectangles"],
+            ["Declared lines", "53", "209 readings on the mosaic"],
+            ["Symmetric model", "54", "{hv} axis-aligned, {oblique} oblique, {arcs} arc"]
+          ]
+        ],
+        [
+          "Vector drawing", "Scripts 60-90",
+          [
+            ["Prototypes", "77", "{prototypes} prototypes, placed {placed} times"],
+            ["Elements by zone", "60-85", "{zones} zones, {shapes} shapes"],
+            ["Union and export", "82, 90", "SVG, PDF, DXF, PNG at 300 dpi"]
+          ]
+        ]
+      ]
+    }
+  }
+}

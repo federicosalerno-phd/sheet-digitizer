@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="388mm" height="93.5mm" viewBox="278 617 388 93.5">
+<title>Zona z05</title>
+<style>
+path{stroke-linejoin:round;stroke:none;fill:none}
+.f-carta{fill:#e7e1d5}
+.f-sezione{fill:#f0dad9}
+.f-grafite_chiara{fill:#c9c5bd}
+.f-grafite_media{fill:#b3b0ab}
+.f-grafite_scura{fill:#9f9b95}
+.f-legno{fill:#d5bd9e}
+.f-vetro{fill:#c0c9d4}
+.f-parete_rosa{fill:#eacfc7}
+.f-fascia_verde{fill:#d3e1d2}
+.f-cartiglio_azzurro{fill:#adc4c5}
+.f-rosetta_rosa{fill:#e3bac4}
+.f-girale_ocra{fill:#ac967a}
+.f-poltrona_arancio{fill:#e3a685}
+.f-linea_rossa{fill:#e29f87}
+.f-matita_scura{fill:#767068}
+.f-legno_sezionato{fill:#d7bba6}
+.f-terreno{fill:#eedcd1}
+.f-parete_gialla{fill:#f6dfad}
+.f-fascia_gialla{fill:#f0d798}
+.f-bugnato_azzurro{fill:#d9d7d0}
+.f-zoccolo_azzurro{fill:#d1d1d1}
+.f-lesena_grigia{fill:#e5dfd1}
+.f-membratura_chiara{fill:#eae0cb}
+.f-ornato_azzurro{fill:#bebabb}
+.f-parete_ombra{fill:#e4c694}
+.f-coppo_chiaro{fill:#ecc3a6}
+.f-coppo_bruno{fill:#d48e6e}
+.f-coppo_grigio{fill:#b0937d}
+.f-membratura_ombra{fill:#e6d1b7}
+.f-coppo_canale{fill:#e3ad90}
+.f-legno_chiaro{fill:#e3d5bf}
+.f-legno_medio{fill:#decbb3}
+.f-legno_ocra{fill:#d5bd9e}
+.f-coppo{fill:#cda29b}
+.f-mattoni{fill:#eedbcc}
+.f-marmo{fill:#cdc1be}
+.f-boiserie{fill:#d5c6ad}
+.f-zoccolo{fill:#e2dbd0}
+.f-telaio{fill:#e5dbca}
+.f-rosone_fondo{fill:#dfc8b6}
+.f-rosone_petalo{fill:#ebd1bc}
+.f-inchiostro_seppia{fill:#bf9794}
+.p-sezione{stroke:#a58e86;stroke-width:0.39}
+.p-vista{stroke:#c2ac9e;stroke-width:0.28}
+.p-fine{stroke:#d6ccc3;stroke-width:0.27}
+.p-legno{stroke:#aa9487;stroke-width:0.27}
+.p-grafite{stroke:#908d88;stroke-width:0.33}
+.p-matita{stroke:#746e67;stroke-width:0.43}
+.p-matita_fine{stroke:#746e67;stroke-width:0.33}
+.p-ornato{stroke:#91836f;stroke-width:0.16}
+.p-ombra{stroke:#908d88;stroke-width:0.16}
+.p-coppo{stroke:#a1837e;stroke-width:0.33}
+.p-ornato_fine{stroke:#91836f;stroke-width:0.1}
+</style>
+<defs>
+<symbol id="z05-maschio-d-angolo-bugnato" overflow="visible"><title>maschio d'angolo, bugnato</title><path class="f-bugnato_azzurro p-vista" d="M 0 0 L 21.21 0 L 21.21 9.987 L 0 9.987 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 9.987 L 21.21 9.987 L 21.21 19.974 L 0 19.974 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 19.974 L 21.21 19.974 L 21.21 29.961 L 0 29.961 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 29.961 L 21.21 29.961 L 21.21 39.949 L 0 39.949 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 39.949 L 21.21 39.949 L 21.21 49.936 L 0 49.936 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 49.936 L 21.21 49.936 L 21.21 59.923 L 0 59.923 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 59.923 L 21.21 59.923 L 21.21 69.91 L 0 69.91 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 0 69.91 L 21.21 69.91 L 21.21 78.35 L 0 78.35 Z"/></symbol>
+<symbol id="z05-maschio-parte-arretrata-bugnato" overflow="visible"><title>maschio, parte arretrata, bugnato</title><path class="f-bugnato_azzurro p-vista" d="M 0 0 L 12.42 0 L 12.42 9.987 L 0 9.987 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 9.987 L 12.42 9.987 L 12.42 19.974 L 0 19.974 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 19.974 L 12.42 19.974 L 12.42 29.961 L 0 29.961 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 29.961 L 12.42 29.961 L 12.42 39.949 L 0 39.949 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 39.949 L 12.42 39.949 L 12.42 49.936 L 0 49.936 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 49.936 L 12.42 49.936 L 12.42 59.923 L 0 59.923 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 59.923 L 12.42 59.923 L 12.42 69.91 L 0 69.91 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 0 69.91 L 12.42 69.91 L 12.42 78.35 L 0 78.35 Z"/></symbol>
+<symbol id="z05-maschio-dell-avancorpo-bugnato" overflow="visible"><title>maschio dell'avancorpo, bugnato</title><path class="f-bugnato_azzurro p-vista" d="M 0 0 L 18.47 0 L 18.47 9.987 L 0 9.987 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 9.987 L 18.47 9.987 L 18.47 19.974 L 0 19.974 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 19.974 L 18.47 19.974 L 18.47 29.961 L 0 29.961 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 29.961 L 18.47 29.961 L 18.47 39.949 L 0 39.949 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 39.949 L 18.47 39.949 L 18.47 49.936 L 0 49.936 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 49.936 L 18.47 49.936 L 18.47 59.923 L 0 59.923 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 59.923 L 18.47 59.923 L 18.47 69.91 L 0 69.91 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 0 69.91 L 18.47 69.91 L 18.47 78.35 L 0 78.35 Z"/></symbol>
+<symbol id="z05-maschio-centrale-bugnato" overflow="visible"><title>maschio centrale, bugnato</title><path class="f-bugnato_azzurro p-vista" d="M 0 0 L 18.7 0 L 18.7 9.987 L 0 9.987 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 9.987 L 18.7 9.987 L 18.7 19.974 L 0 19.974 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 19.974 L 18.7 19.974 L 18.7 29.961 L 0 29.961 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 29.961 L 18.7 29.961 L 18.7 39.949 L 0 39.949 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 39.949 L 18.7 39.949 L 18.7 49.936 L 0 49.936 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 49.936 L 18.7 49.936 L 18.7 59.923 L 0 59.923 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 59.923 L 18.7 59.923 L 18.7 69.91 L 0 69.91 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 0 69.91 L 18.7 69.91 L 18.7 78.35 L 0 78.35 Z"/></symbol>
+<symbol id="z05-marcapiano-tratto-fra-i-maschi" overflow="visible"><title>marcapiano, tratto fra i maschi</title><path class="f-zoccolo_azzurro p-vista" d="M 303.58 0 L 641.76 0 L 641.76 2.65 L 303.58 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M 303.58 2.65 L 303.58 4.5 L 641.76 4.5 L 641.76 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M 303.58 4.5 L 641.76 4.5 L 641.76 4.95 L 303.58 4.95 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 303.58 4.95 L 641.76 4.95 L 641.76 8.76 L 303.58 8.76 Z"/></symbol>
+<symbol id="z05-marcapiano-ala" overflow="visible"><title>marcapiano, ala</title><path class="f-zoccolo_azzurro p-vista" d="M 662.97 0 L 758.08 0 L 758.08 2.65 L 662.97 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M 662.97 2.65 L 662.97 4.5 L 758.08 4.5 L 758.08 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M 662.97 4.5 L 758.08 4.5 L 758.08 4.95 L 662.97 4.95 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 662.97 4.95 L 758.08 4.95 L 758.08 8.76 L 662.97 8.76 Z"/></symbol>
+<symbol id="z05-marcapiano-risalto-sul-maschio-d-angolo" overflow="visible"><title>marcapiano, risalto sul maschio d'angolo</title><path class="f-zoccolo_azzurro p-vista" d="M -2.8 0 L 24.01 0 L 24.01 2.65 L -2.8 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M -2.5 2.65 A 1.85 1.85 0 0 0 -0.65 4.5 L 21.86 4.5 A 1.85 1.85 0 0 0 23.71 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M -0.45 4.5 L 21.66 4.5 L 21.66 4.95 L -0.45 4.95 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 0 4.95 L 21.21 4.95 L 21.21 8.76 L 0 8.76 Z"/></symbol>
+<symbol id="z05-marcapiano-risalto-sul-maschio-parte-arretrata" overflow="visible"><title>marcapiano, risalto sul maschio, parte arretrata</title><path class="f-zoccolo_azzurro p-vista" d="M -2.8 0 L 12.42 0 L 12.42 2.65 L -2.8 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M -2.5 2.65 A 1.85 1.85 0 0 0 -0.65 4.5 L 12.42 4.5 L 12.42 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M -0.45 4.5 L 12.42 4.5 L 12.42 4.95 L -0.45 4.95 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 0 4.95 L 12.42 4.95 L 12.42 8.76 L 0 8.76 Z"/></symbol>
+<symbol id="z05-marcapiano-risalto-sul-maschio-dell-avancorpo" overflow="visible"><title>marcapiano, risalto sul maschio dell'avancorpo</title><path class="f-zoccolo_azzurro p-vista" d="M -2.8 0 L 21.27 0 L 21.27 2.65 L -2.8 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M -2.5 2.65 A 1.85 1.85 0 0 0 -0.65 4.5 L 19.12 4.5 A 1.85 1.85 0 0 0 20.97 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M -0.45 4.5 L 18.92 4.5 L 18.92 4.95 L -0.45 4.95 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 0 4.95 L 18.47 4.95 L 18.47 8.76 L 0 8.76 Z"/></symbol>
+<symbol id="z05-marcapiano-risalto-sul-maschio-centrale" overflow="visible"><title>marcapiano, risalto sul maschio centrale</title><path class="f-zoccolo_azzurro p-vista" d="M -2.8 0 L 21.5 0 L 21.5 2.65 L -2.8 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M -2.5 2.65 A 1.85 1.85 0 0 0 -0.65 4.5 L 19.35 4.5 A 1.85 1.85 0 0 0 21.2 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M -0.45 4.5 L 19.15 4.5 L 19.15 4.95 L -0.45 4.95 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 0 4.95 L 18.7 4.95 L 18.7 8.76 L 0 8.76 Z"/></symbol>
+<symbol id="z05-marcapiano-risalto-sul-maschio-sinistro-dell-ala" overflow="visible"><title>marcapiano, risalto sul maschio sinistro dell'ala</title><path class="f-zoccolo_azzurro p-vista" d="M 0 0 L 21.4 0 L 21.4 2.65 L 0 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 2.65 L 0 4.5 L 19.25 4.5 A 1.85 1.85 0 0 0 21.1 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M 0 4.5 L 19.05 4.5 L 19.05 4.95 L 0 4.95 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 0 4.95 L 18.6 4.95 L 18.6 8.76 L 0 8.76 Z"/></symbol>
+<symbol id="z05-marcapiano-risalto-sul-maschio-destro-dell-ala" overflow="visible"><title>marcapiano, risalto sul maschio destro dell'ala</title><path class="f-zoccolo_azzurro p-vista" d="M -2.8 0 L 20.16 0 L 20.16 2.65 L -2.8 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M -2.5 2.65 A 1.85 1.85 0 0 0 -0.65 4.5 L 18.01 4.5 A 1.85 1.85 0 0 0 19.86 2.65 Z"/><path class="f-bugnato_azzurro p-vista" d="M -0.45 4.5 L 17.81 4.5 L 17.81 4.95 L -0.45 4.95 Z"/><path class="f-zoccolo_azzurro p-vista" d="M 0 4.95 L 17.36 4.95 L 17.36 8.76 L 0 8.76 Z"/></symbol>
+<symbol id="z05-porta-finestra" overflow="visible"><title>porta-finestra</title><path class="f-fascia_gialla p-vista" d="M -23.7 0 L 23.7 0 L 23.7 69.91 L -23.7 69.91 Z"/><path class="f-membratura_chiara p-vista" d="M -18.6 69.91 L -18.6 19.97 L -21.05 19.97 L -21.05 5.52 L 21.05 5.52 L 21.05 19.97 L 18.6 19.97 L 18.6 69.91 Z"/><path class="f-carta p-vista" d="M -15.95 10.58 L 15.95 10.58 L 15.95 76.59 L -15.95 76.59 Z"/><path class="f-carta p-fine" d="M -14.95 11.44 L -0.65 11.44 L -0.65 75.94 L -14.95 75.94 Z"/><path class="f-carta p-fine" d="M 0.65 11.44 L 14.95 11.44 L 14.95 75.94 L 0.65 75.94 Z"/><path class="f-carta p-fine" d="M -0.65 11.44 L 0.65 11.44 L 0.65 75.94 L -0.65 75.94 Z"/></symbol>
+<symbol id="z05-porta-finestra-centrale" overflow="visible"><title>porta-finestra centrale</title><path class="f-fascia_gialla p-vista" d="M -24.7 0 L 24.7 0 L 24.7 69.91 L -24.7 69.91 Z"/><path class="f-membratura_chiara p-vista" d="M -23.35 69.91 L -23.35 19.97 L -24.7 19.97 L -24.7 5.52 L 24.7 5.52 L 24.7 19.97 L 23.35 19.97 L 23.35 69.91 Z"/><path class="f-carta p-vista" d="M -20.85 10.58 L 20.85 10.58 L 20.85 76.59 L -20.85 76.59 Z"/><path class="f-carta p-fine" d="M -19.9 11.44 L -0.8 11.44 L -0.8 75.94 L -19.9 75.94 Z"/><path class="f-carta p-fine" d="M 0.8 11.44 L 19.9 11.44 L 19.9 75.94 L 0.8 75.94 Z"/><path class="f-carta p-fine" d="M -0.8 11.44 L 0.8 11.44 L 0.8 75.94 L -0.8 75.94 Z"/></symbol>
+<symbol id="z05-vetro-della-porta-finestra-grafite-media-in-alto-a-destra" overflow="visible"><title>vetro della porta-finestra, grafite media in alto a destra</title><path class="f-vetro p-fine" d="M 0 0 L 11.25 0 L 11.25 13.62 L 0 13.62 Z"/><path class="f-carta" d="M 11.25 2.055 L 11.25 0 L 9.334 0 Z"/><path class="f-carta" d="M 4.903 0 L 4.184 0 L 11.25 7.577 L 11.25 6.806 Z"/><path class="f-carta" d="M 0 5.273 L 0 6.043 L 7.066 13.62 L 7.784 13.62 Z"/><path class="f-carta" d="M 0 11.565 L 0 13.62 L 1.916 13.62 Z"/><path class="f-grafite_chiara" d="M 9.334 0 L 0 0 L 0 0.778 L 11.25 12.842 L 11.25 2.055 Z"/><path class="f-grafite_media" d="M 9.334 0 L 2.149 0 L 11.25 9.76 L 11.25 2.055 Z"/><path class="f-membratura_ombra" d="M 0 0 L 11.25 0 L 11.25 0.75 L 0.45 0.75 L 0.45 13.62 L 0 13.62 Z"/><path class="p-fine" d="M 0 0 L 11.25 0 L 11.25 13.62 L 0 13.62 Z"/></symbol>
+<symbol id="z05-vetro-della-porta-finestra-grafite-scura-al-centro" overflow="visible"><title>vetro della porta-finestra, grafite scura al centro</title><path class="f-vetro p-fine" d="M 0 0 L 11.25 0 L 11.25 13.62 L 0 13.62 Z"/><path class="f-carta" d="M 11.25 2.055 L 11.25 0 L 9.334 0 Z"/><path class="f-carta" d="M 4.903 0 L 4.184 0 L 11.25 7.577 L 11.25 6.806 Z"/><path class="f-carta" d="M 0 5.273 L 0 6.043 L 7.066 13.62 L 7.784 13.62 Z"/><path class="f-carta" d="M 0 11.565 L 0 13.62 L 1.916 13.62 Z"/><path class="f-grafite_chiara" d="M 9.334 0 L 0 0 L 0 11.565 L 1.916 13.62 L 11.25 13.62 L 11.25 2.055 Z"/><path class="f-grafite_media" d="M 6.939 0 L 0 0 L 0 8.483 L 4.79 13.62 L 11.25 13.62 L 11.25 4.623 Z"/><path class="f-grafite_scura" d="M 4.184 0 L 0 0 L 0 5.273 L 7.784 13.62 L 11.25 13.62 L 11.25 7.577 Z"/><path class="f-membratura_ombra" d="M 0 0 L 11.25 0 L 11.25 0.75 L 0.45 0.75 L 0.45 13.62 L 0 13.62 Z"/><path class="p-fine" d="M 0 0 L 11.25 0 L 11.25 13.62 L 0 13.62 Z"/></symbol>
+<symbol id="z05-vetro-della-porta-finestra-grafite-media-in-basso-a-sinistra" overflow="visible"><title>vetro della porta-finestra, grafite media in basso a sinistra</title><path class="f-vetro p-fine" d="M 0 0 L 11.25 0 L 11.25 13.62 L 0 13.62 Z"/><path class="f-carta" d="M 11.25 2.055 L 11.25 0 L 9.334 0 Z"/><path class="f-carta" d="M 4.903 0 L 4.184 0 L 11.25 7.577 L 11.25 6.806 Z"/><path class="f-carta" d="M 0 5.273 L 0 6.043 L 7.066 13.62 L 7.784 13.62 Z"/><path class="f-carta" d="M 0 11.565 L 0 13.62 L 1.916 13.62 Z"/><path class="f-grafite_chiara" d="M 0 0.778 L 0 13.62 L 11.25 13.62 L 11.25 12.842 Z"/><path class="f-grafite_media" d="M 0 5.273 L 0 11.565 L 1.916 13.62 L 7.784 13.62 Z"/><path class="f-membratura_ombra" d="M 0 0 L 11.25 0 L 11.25 0.75 L 0.45 0.75 L 0.45 13.62 L 0 13.62 Z"/><path class="p-fine" d="M 0 0 L 11.25 0 L 11.25 13.62 L 0 13.62 Z"/></symbol>
+<symbol id="z05-vetro-della-porta-finestra-solo-azzurro" overflow="visible"><title>vetro della porta-finestra, solo azzurro</title><path class="f-vetro p-fine" d="M 0 0 L 11.25 0 L 11.25 13.62 L 0 13.62 Z"/><path class="f-carta" d="M 11.25 2.055 L 11.25 0 L 9.334 0 Z"/><path class="f-carta" d="M 4.903 0 L 4.184 0 L 11.25 7.577 L 11.25 6.806 Z"/><path class="f-carta" d="M 0 5.273 L 0 6.043 L 7.066 13.62 L 7.784 13.62 Z"/><path class="f-carta" d="M 0 11.565 L 0 13.62 L 1.916 13.62 Z"/><path class="f-membratura_ombra" d="M 0 0 L 11.25 0 L 11.25 0.75 L 0.45 0.75 L 0.45 13.62 L 0 13.62 Z"/><path class="p-fine" d="M 0 0 L 11.25 0 L 11.25 13.62 L 0 13.62 Z"/></symbol>
+<symbol id="z05-vetro-della-porta-finestra-grafite-media-al-centro" overflow="visible"><title>vetro della porta-finestra, grafite media al centro</title><path class="f-vetro p-fine" d="M 0 0 L 11.25 0 L 11.25 13.62 L 0 13.62 Z"/><path class="f-carta" d="M 11.25 2.055 L 11.25 0 L 9.334 0 Z"/><path class="f-carta" d="M 4.903 0 L 4.184 0 L 11.25 7.577 L 11.25 6.806 Z"/><path class="f-carta" d="M 0 5.273 L 0 6.043 L 7.066 13.62 L 7.784 13.62 Z"/><path class="f-carta" d="M 0 11.565 L 0 13.62 L 1.916 13.62 Z"/><path class="f-grafite_chiara" d="M 6.939 0 L 0 0 L 0 6.043 L 7.066 13.62 L 11.25 13.62 L 11.25 4.623 Z"/><path class="f-grafite_media" d="M 3.107 0 L 0 0 L 0 2.319 L 10.538 13.62 L 11.25 13.62 L 11.25 8.733 Z"/><path class="f-membratura_ombra" d="M 0 0 L 11.25 0 L 11.25 0.75 L 0.45 0.75 L 0.45 13.62 L 0 13.62 Z"/><path class="p-fine" d="M 0 0 L 11.25 0 L 11.25 13.62 L 0 13.62 Z"/></symbol>
+<symbol id="z05-vetro-della-porta-centrale-grafite-media-al-centro" overflow="visible"><title>vetro della porta centrale, grafite media al centro</title><path class="f-vetro p-fine" d="M 0 0 L 14.35 0 L 14.35 13.62 L 0 13.62 Z"/><path class="f-carta" d="M 14.35 2.321 L 14.35 0 L 12.186 0 Z"/><path class="f-carta" d="M 7.182 0 L 6.37 0 L 14.35 8.558 L 14.35 7.687 Z"/><path class="f-carta" d="M 0 4.192 L 0 5.062 L 7.98 13.62 L 8.792 13.62 Z"/><path class="f-carta" d="M 0 11.299 L 0 13.62 L 2.164 13.62 Z"/><path class="f-grafite_chiara" d="M 9.481 0 L 0 0 L 0 5.062 L 7.98 13.62 L 14.35 13.62 L 14.35 5.222 Z"/><path class="f-grafite_media" d="M 5.153 0 L 0 0 L 0 0.856 L 11.902 13.62 L 14.35 13.62 L 14.35 9.863 Z"/><path class="f-membratura_ombra" d="M 0 0 L 14.35 0 L 14.35 0.75 L 0.45 0.75 L 0.45 13.62 L 0 13.62 Z"/><path class="p-fine" d="M 0 0 L 14.35 0 L 14.35 13.62 L 0 13.62 Z"/></symbol>
+<symbol id="z05-vetro-della-porta-centrale-grafite-media-in-basso-a-sinistra" overflow="visible"><title>vetro della porta centrale, grafite media in basso a sinistra</title><path class="f-vetro p-fine" d="M 0 0 L 14.35 0 L 14.35 13.62 L 0 13.62 Z"/><path class="f-carta" d="M 14.35 2.321 L 14.35 0 L 12.186 0 Z"/><path class="f-carta" d="M 7.182 0 L 6.37 0 L 14.35 8.558 L 14.35 7.687 Z"/><path class="f-carta" d="M 0 4.192 L 0 5.062 L 7.98 13.62 L 8.792 13.62 Z"/><path class="f-carta" d="M 0 11.299 L 0 13.62 L 2.164 13.62 Z"/><path class="f-grafite_chiara" d="M 0.825 0 L 0 0 L 0 13.62 L 13.525 13.62 Z"/><path class="f-grafite_media" d="M 0 4.192 L 0 11.299 L 2.164 13.62 L 8.792 13.62 Z"/><path class="f-membratura_ombra" d="M 0 0 L 14.35 0 L 14.35 0.75 L 0.45 0.75 L 0.45 13.62 L 0 13.62 Z"/><path class="p-fine" d="M 0 0 L 14.35 0 L 14.35 13.62 L 0 13.62 Z"/></symbol>
+<symbol id="z05-vetro-della-porta-centrale-grafite-scura-al-centro" overflow="visible"><title>vetro della porta centrale, grafite scura al centro</title><path class="f-vetro p-fine" d="M 0 0 L 14.35 0 L 14.35 13.62 L 0 13.62 Z"/><path class="f-carta" d="M 14.35 2.321 L 14.35 0 L 12.186 0 Z"/><path class="f-carta" d="M 7.182 0 L 6.37 0 L 14.35 8.558 L 14.35 7.687 Z"/><path class="f-carta" d="M 0 4.192 L 0 5.062 L 7.98 13.62 L 8.792 13.62 Z"/><path class="f-carta" d="M 0 11.299 L 0 13.62 L 2.164 13.62 Z"/><path class="f-grafite_chiara" d="M 12.186 0 L 0 0 L 0 11.299 L 2.164 13.62 L 14.35 13.62 L 14.35 2.321 Z"/><path class="f-grafite_media" d="M 9.481 0 L 0 0 L 0 7.818 L 5.41 13.62 L 14.35 13.62 L 14.35 5.222 Z"/><path class="f-grafite_scura" d="M 6.37 0 L 0 0 L 0 4.192 L 8.792 13.62 L 14.35 13.62 L 14.35 8.558 Z"/><path class="f-membratura_ombra" d="M 0 0 L 14.35 0 L 14.35 0.75 L 0.45 0.75 L 0.45 13.62 L 0 13.62 Z"/><path class="p-fine" d="M 0 0 L 14.35 0 L 14.35 13.62 L 0 13.62 Z"/></symbol>
+<symbol id="z05-vetro-della-porta-centrale-solo-azzurro" overflow="visible"><title>vetro della porta centrale, solo azzurro</title><path class="f-vetro p-fine" d="M 0 0 L 14.35 0 L 14.35 13.62 L 0 13.62 Z"/><path class="f-carta" d="M 14.35 2.321 L 14.35 0 L 12.186 0 Z"/><path class="f-carta" d="M 7.182 0 L 6.37 0 L 14.35 8.558 L 14.35 7.687 Z"/><path class="f-carta" d="M 0 4.192 L 0 5.062 L 7.98 13.62 L 8.792 13.62 Z"/><path class="f-carta" d="M 0 11.299 L 0 13.62 L 2.164 13.62 Z"/><path class="f-membratura_ombra" d="M 0 0 L 14.35 0 L 14.35 0.75 L 0.45 0.75 L 0.45 13.62 L 0 13.62 Z"/><path class="p-fine" d="M 0 0 L 14.35 0 L 14.35 13.62 L 0 13.62 Z"/></symbol>
+<symbol id="z05-vetro-della-porta-centrale-grafite-media-in-alto-a-destra" overflow="visible"><title>vetro della porta centrale, grafite media in alto a destra</title><path class="f-vetro p-fine" d="M 0 0 L 14.35 0 L 14.35 13.62 L 0 13.62 Z"/><path class="f-carta" d="M 14.35 2.321 L 14.35 0 L 12.186 0 Z"/><path class="f-carta" d="M 7.182 0 L 6.37 0 L 14.35 8.558 L 14.35 7.687 Z"/><path class="f-carta" d="M 0 4.192 L 0 5.062 L 7.98 13.62 L 8.792 13.62 Z"/><path class="f-carta" d="M 0 11.299 L 0 13.62 L 2.164 13.62 Z"/><path class="f-grafite_chiara" d="M 12.186 0 L 0.825 0 L 13.525 13.62 L 14.35 13.62 L 14.35 2.321 Z"/><path class="f-grafite_media" d="M 12.186 0 L 4.071 0 L 14.35 11.023 L 14.35 2.321 Z"/><path class="f-membratura_ombra" d="M 0 0 L 14.35 0 L 14.35 0.75 L 0.45 0.75 L 0.45 13.62 L 0 13.62 Z"/><path class="p-fine" d="M 0 0 L 14.35 0 L 14.35 13.62 L 0 13.62 Z"/></symbol>
+<symbol id="z05-dado-dello-zoccolo" overflow="visible"><title>dado dello zoccolo</title><path class="f-zoccolo_azzurro p-vista" d="M 15.95 69.91 L 23.7 69.91 L 23.7 78.35 L 15.95 78.35 Z"/></symbol>
+<symbol id="z05-soglia" overflow="visible"><title>soglia</title><path class="f-zoccolo_azzurro p-vista" d="M -15.95 76.59 L 15.95 76.59 L 15.95 78.35 L -15.95 78.35 Z"/></symbol>
+<symbol id="z05-dado-dello-zoccolo-porta-centrale" overflow="visible"><title>dado dello zoccolo, porta centrale</title><path class="f-zoccolo_azzurro p-vista" d="M 20.85 69.91 L 24.7 69.91 L 24.7 78.35 L 20.85 78.35 Z"/></symbol>
+<symbol id="z05-soglia-porta-centrale" overflow="visible"><title>soglia, porta centrale</title><path class="f-zoccolo_azzurro p-vista" d="M -20.85 76.59 L 20.85 76.59 L 20.85 78.35 L -20.85 78.35 Z"/></symbol>
+<symbol id="z05-ombra-allo-spigolo" overflow="visible"><title>ombra allo spigolo</title><path class="f-zoccolo_azzurro" d="M 0.14 0.16 L 1.45 0.16 L 1.45 9.827 L 0.14 9.827 Z"/><path class="f-zoccolo_azzurro" d="M 0.14 10.147 L 1.45 10.147 L 1.45 19.814 L 0.14 19.814 Z"/><path class="f-zoccolo_azzurro" d="M 0.14 20.134 L 1.45 20.134 L 1.45 29.801 L 0.14 29.801 Z"/><path class="f-zoccolo_azzurro" d="M 0.14 30.121 L 1.45 30.121 L 1.45 39.789 L 0.14 39.789 Z"/><path class="f-zoccolo_azzurro" d="M 0.14 40.109 L 1.45 40.109 L 1.45 49.776 L 0.14 49.776 Z"/><path class="f-zoccolo_azzurro" d="M 0.14 50.096 L 1.45 50.096 L 1.45 59.763 L 0.14 59.763 Z"/><path class="f-zoccolo_azzurro" d="M 0.14 60.083 L 1.45 60.083 L 1.45 69.75 L 0.14 69.75 Z"/></symbol>
+</defs>
+<g id="z05"><rect class="foglio f-carta" x="278" y="617" width="388" height="93.5"/>
+<g data-tipo="marcapiano">
+<use href="#z05-marcapiano-tratto-fra-i-maschi" transform="translate(0 620.75)"/>
+<use href="#z05-marcapiano-ala" transform="translate(0 620.75)"/>
+</g><g data-tipo="bugnato">
+<use href="#z05-maschio-d-angolo-bugnato" transform="translate(282.37 629.51)"/>
+<use href="#z05-maschio-d-angolo-bugnato" transform="translate(662.97 629.51) scale(-1 1)"/>
+<use href="#z05-maschio-parte-arretrata-bugnato" transform="translate(350.98 629.51)"/>
+<use href="#z05-maschio-parte-arretrata-bugnato" transform="translate(594.36 629.51) scale(-1 1)"/>
+<use href="#z05-maschio-dell-avancorpo-bugnato" transform="translate(363.4 629.51)"/>
+<use href="#z05-maschio-dell-avancorpo-bugnato" transform="translate(581.94 629.51) scale(-1 1)"/>
+<use href="#z05-maschio-centrale-bugnato" transform="translate(429.27 629.51)"/>
+<use href="#z05-maschio-centrale-bugnato" transform="translate(516.07 629.51) scale(-1 1)"/>
+</g><g data-tipo="porta-finestra">
+<use href="#z05-porta-finestra" transform="translate(327.28 629.51)"/>
+<use href="#z05-porta-finestra" transform="translate(405.57 629.51)"/>
+<use href="#z05-porta-finestra" transform="translate(539.77 629.51)"/>
+<use href="#z05-porta-finestra" transform="translate(618.06 629.51)"/>
+</g><g data-tipo="porta-finestra centrale">
+<use href="#z05-porta-finestra-centrale" transform="translate(472.67 629.51)"/>
+</g><g data-tipo="ombra allo spigolo">
+<use href="#z05-ombra-allo-spigolo" transform="translate(581.94 629.51)"/>
+<use href="#z05-ombra-allo-spigolo" transform="translate(594.36 629.51) scale(-1 1)"/>
+</g><g data-tipo="marcapiano">
+<use href="#z05-marcapiano-risalto-sul-maschio-sinistro-dell-ala" transform="translate(662.97 620.75)"/>
+<use href="#z05-marcapiano-risalto-sul-maschio-destro-dell-ala" transform="translate(740.72 620.75)"/>
+<use href="#z05-marcapiano-risalto-sul-maschio-d-angolo" transform="translate(282.37 620.75)"/>
+<use href="#z05-marcapiano-risalto-sul-maschio-d-angolo" transform="translate(662.97 620.75) scale(-1 1)"/>
+<use href="#z05-marcapiano-risalto-sul-maschio-parte-arretrata" transform="translate(350.98 620.75)"/>
+<use href="#z05-marcapiano-risalto-sul-maschio-parte-arretrata" transform="translate(594.36 620.75) scale(-1 1)"/>
+<use href="#z05-marcapiano-risalto-sul-maschio-dell-avancorpo" transform="translate(363.4 620.75)"/>
+<use href="#z05-marcapiano-risalto-sul-maschio-dell-avancorpo" transform="translate(581.94 620.75) scale(-1 1)"/>
+<use href="#z05-marcapiano-risalto-sul-maschio-centrale" transform="translate(429.27 620.75)"/>
+<use href="#z05-marcapiano-risalto-sul-maschio-centrale" transform="translate(516.07 620.75) scale(-1 1)"/>
+</g><g data-tipo="soglia">
+<use href="#z05-soglia" transform="translate(327.28 629.51)"/>
+</g><g data-tipo="dado dello zoccolo">
+<use href="#z05-dado-dello-zoccolo" transform="translate(327.28 629.51)"/>
+<use href="#z05-dado-dello-zoccolo" transform="translate(327.28 629.51) scale(-1 1)"/>
+</g><g data-tipo="soglia">
+<use href="#z05-soglia" transform="translate(405.57 629.51)"/>
+</g><g data-tipo="dado dello zoccolo">
+<use href="#z05-dado-dello-zoccolo" transform="translate(405.57 629.51)"/>
+<use href="#z05-dado-dello-zoccolo" transform="translate(405.57 629.51) scale(-1 1)"/>
+</g><g data-tipo="soglia">
+<use href="#z05-soglia" transform="translate(539.77 629.51)"/>
+</g><g data-tipo="dado dello zoccolo">
+<use href="#z05-dado-dello-zoccolo" transform="translate(539.77 629.51)"/>
+<use href="#z05-dado-dello-zoccolo" transform="translate(539.77 629.51) scale(-1 1)"/>
+</g><g data-tipo="soglia">
+<use href="#z05-soglia" transform="translate(618.06 629.51)"/>
+</g><g data-tipo="dado dello zoccolo">
+<use href="#z05-dado-dello-zoccolo" transform="translate(618.06 629.51)"/>
+<use href="#z05-dado-dello-zoccolo" transform="translate(618.06 629.51) scale(-1 1)"/>
+</g><g data-tipo="soglia">
+<use href="#z05-soglia-porta-centrale" transform="translate(472.67 629.51)"/>
+</g><g data-tipo="dado dello zoccolo, porta centrale">
+<use href="#z05-dado-dello-zoccolo-porta-centrale" transform="translate(472.67 629.51)"/>
+<use href="#z05-dado-dello-zoccolo-porta-centrale" transform="translate(472.67 629.51) scale(-1 1)"/>
+</g><g data-tipo="vetro">
+<use href="#z05-vetro-della-porta-finestra-grafite-media-in-alto-a-destra" transform="translate(314.18 642.98)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-scura-al-centro" transform="translate(329.13 642.98)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-in-basso-a-sinistra" transform="translate(314.18 658.49)"/>
+<use href="#z05-vetro-della-porta-finestra-solo-azzurro" transform="translate(329.13 658.49)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(314.18 674)"/>
+<use href="#z05-vetro-della-porta-finestra-solo-azzurro" transform="translate(329.13 674)"/>
+<use href="#z05-vetro-della-porta-finestra-solo-azzurro" transform="translate(314.18 689.51)"/>
+<use href="#z05-vetro-della-porta-finestra-solo-azzurro" transform="translate(329.13 689.51)"/>
+<use href="#z05-vetro-della-porta-finestra-solo-azzurro" transform="translate(392.47 642.98)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(407.42 642.98)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(392.47 658.49)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(407.42 658.49)"/>
+<use href="#z05-vetro-della-porta-finestra-solo-azzurro" transform="translate(392.47 674)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(407.42 674)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(392.47 689.51)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(407.42 689.51)"/>
+<use href="#z05-vetro-della-porta-finestra-solo-azzurro" transform="translate(526.67 642.98)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-in-basso-a-sinistra" transform="translate(541.62 642.98)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-scura-al-centro" transform="translate(526.67 658.49)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-in-alto-a-destra" transform="translate(541.62 658.49)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(526.67 674)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(541.62 674)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-in-alto-a-destra" transform="translate(526.67 689.51)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(541.62 689.51)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(604.96 642.98)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-in-alto-a-destra" transform="translate(619.91 642.98)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(604.96 658.49)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-al-centro" transform="translate(619.91 658.49)"/>
+<use href="#z05-vetro-della-porta-finestra-solo-azzurro" transform="translate(604.96 674)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-scura-al-centro" transform="translate(619.91 674)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-in-basso-a-sinistra" transform="translate(604.96 689.51)"/>
+<use href="#z05-vetro-della-porta-finestra-grafite-media-in-basso-a-sinistra" transform="translate(619.91 689.51)"/>
+<use href="#z05-vetro-della-porta-centrale-grafite-media-al-centro" transform="translate(455.57 642.98)"/>
+<use href="#z05-vetro-della-porta-centrale-grafite-media-in-basso-a-sinistra" transform="translate(475.42 642.98)"/>
+<use href="#z05-vetro-della-porta-centrale-grafite-scura-al-centro" transform="translate(455.57 658.49)"/>
+<use href="#z05-vetro-della-porta-centrale-solo-azzurro" transform="translate(475.42 658.49)"/>
+<use href="#z05-vetro-della-porta-centrale-grafite-media-al-centro" transform="translate(455.57 674)"/>
+<use href="#z05-vetro-della-porta-centrale-grafite-scura-al-centro" transform="translate(475.42 674)"/>
+<use href="#z05-vetro-della-porta-centrale-solo-azzurro" transform="translate(455.57 689.51)"/>
+<use href="#z05-vetro-della-porta-centrale-grafite-media-in-alto-a-destra" transform="translate(475.42 689.51)"/>
+</g></g></svg>
